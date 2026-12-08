@@ -5,7 +5,7 @@
     --stroke-black: #000000;
     --text-main: #ffffff;
     --text-muted: #c4b5fd;
-    
+
     --fnf-left: #c24b99;
     --fnf-down: #00ffff;
     --fnf-up: #12fa05;
@@ -34,10 +34,10 @@ body {
     inset: 0;
     z-index: -1;
     opacity: 0.14;
-    background-image: 
-        linear-gradient(45deg, #2d164d 25%, transparent 25%), 
-        linear-gradient(-45deg, #2d164d 25%, transparent 25%), 
-        linear-gradient(45deg, transparent 75%, #2d164d 75%), 
+    background-image:
+        linear-gradient(45deg, #2d164d 25%, transparent 25%),
+        linear-gradient(-45deg, #2d164d 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2d164d 75%),
         linear-gradient(-45deg, transparent 75%, #2d164d 75%);
     background-size: 60px 60px;
     background-position: 0 0, 0 30px, 30px -30px, -30px 0;
@@ -45,8 +45,13 @@ body {
 }
 
 @keyframes bgScroll {
-    0% { background-position: 0 0, 0 30px, 30px -30px, -30px 0; }
-    100% { background-position: 60px 60px, 60px 90px, 90px 30px, 30px 60px; }
+    0% {
+        background-position: 0 0, 0 30px, 30px -30px, -30px 0;
+    }
+
+    100% {
+        background-position: 60px 60px, 60px 90px, 90px 30px, 30px 60px;
+    }
 }
 
 .container {
@@ -94,14 +99,40 @@ header {
     transform: scale(1.15) rotate(-5deg);
 }
 
-.arrow-left  { background-color: var(--fnf-left);  animation: noteBounce 1.2s infinite 0.0s; }
-.arrow-down  { background-color: var(--fnf-down);  animation: noteBounce 1.2s infinite 0.15s; color: #000; text-shadow: none; }
-.arrow-up    { background-color: var(--fnf-up);    animation: noteBounce 1.2s infinite 0.3s; color: #000; text-shadow: none; }
-.arrow-right { background-color: var(--fnf-right); animation: noteBounce 1.2s infinite 0.45s; }
+.arrow-left {
+    background-color: var(--fnf-left);
+    animation: noteBounce 1.2s infinite 0.0s;
+}
+
+.arrow-down {
+    background-color: var(--fnf-down);
+    animation: noteBounce 1.2s infinite 0.15s;
+    color: #000;
+    text-shadow: none;
+}
+
+.arrow-up {
+    background-color: var(--fnf-up);
+    animation: noteBounce 1.2s infinite 0.3s;
+    color: #000;
+    text-shadow: none;
+}
+
+.arrow-right {
+    background-color: var(--fnf-right);
+    animation: noteBounce 1.2s infinite 0.45s;
+}
 
 @keyframes noteBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
 }
 
 .beat-title {
@@ -116,8 +147,13 @@ header {
 }
 
 @keyframes titleBump {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.025); }
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.025);
+    }
 }
 
 .week-badge {
@@ -172,10 +208,25 @@ header p {
     font-size: 1.1rem;
 }
 
-.note-tag.purple { background: var(--fnf-left); }
-.note-tag.cyan   { background: var(--fnf-down); color: #000; text-shadow: none; }
-.note-tag.green  { background: var(--fnf-up); color: #000; text-shadow: none; }
-.note-tag.red    { background: var(--fnf-right); }
+.note-tag.purple {
+    background: var(--fnf-left);
+}
+
+.note-tag.cyan {
+    background: var(--fnf-down);
+    color: #000;
+    text-shadow: none;
+}
+
+.note-tag.green {
+    background: var(--fnf-up);
+    color: #000;
+    text-shadow: none;
+}
+
+.note-tag.red {
+    background: var(--fnf-right);
+}
 
 .form-group {
     margin-bottom: 18px;
@@ -259,8 +310,15 @@ option {
 }
 
 @keyframes popIn {
-    0% { opacity: 0; transform: scale(0.92); }
-    100% { opacity: 1; transform: scale(1); }
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .submit-btn {
@@ -387,10 +445,12 @@ footer {
         box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.85), 10px 10px 0 #000;
         border-color: #00ffff;
     }
+
     50% {
         box-shadow: 0 0 35px 10px rgba(194, 75, 153, 0.65), 10px 10px 0 #000;
         border-color: #ffcc00;
     }
+
     100% {
         box-shadow: 10px 10px 0 #000;
         border-color: #000000;
@@ -408,6 +468,7 @@ footer {
         transform: translateY(8px) scale(0.92);
         color: var(--fnf-down);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -415,19 +476,30 @@ footer {
 }
 
 /* 1. Bölüm Renklerine Göre Özel Input Parlaması */
-.section-left input:focus, .section-left select:focus, .section-left textarea:focus {
+.section-left input:focus,
+.section-left select:focus,
+.section-left textarea:focus {
     border-color: var(--fnf-left);
     box-shadow: 6px 6px 0 var(--fnf-left);
 }
-.section-down input:focus, .section-down select:focus, .section-down textarea:focus {
+
+.section-down input:focus,
+.section-down select:focus,
+.section-down textarea:focus {
     border-color: var(--fnf-down);
     box-shadow: 6px 6px 0 var(--fnf-down);
 }
-.section-up input:focus, .section-up select:focus, .section-up textarea:focus {
+
+.section-up input:focus,
+.section-up select:focus,
+.section-up textarea:focus {
     border-color: var(--fnf-up);
     box-shadow: 6px 6px 0 var(--fnf-up);
 }
-.section-right input:focus, .section-right select:focus, .section-right textarea:focus {
+
+.section-right input:focus,
+.section-right select:focus,
+.section-right textarea:focus {
     border-color: var(--fnf-right);
     box-shadow: 6px 6px 0 var(--fnf-right);
 }
@@ -470,32 +542,157 @@ footer {
 .form-section {
     animation: stageSlideIn 0.5s ease-out both;
 }
-.section-left  { animation-delay: 0.05s; }
-.section-down  { animation-delay: 0.15s; }
-.section-up    { animation-delay: 0.25s; }
-.section-right { animation-delay: 0.35s; }
+
+.section-left {
+    animation-delay: 0.05s;
+}
+
+.section-down {
+    animation-delay: 0.15s;
+}
+
+.section-up {
+    animation-delay: 0.25s;
+}
+
+.section-right {
+    animation-delay: 0.35s;
+}
 
 @keyframes stageSlideIn {
     from {
         opacity: 0;
         transform: translateY(22px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Üst Bar Düzeni */
-.top-bar {
+/* =========================================
+   FNF ARCADE ÜST KONTROL BUTONLARI (MÜZİK & DİL)
+   ========================================= */
+.top-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
 }
 
-.top-bar .lang-switcher {
+.lang-switcher {
+    display: flex;
+    gap: 10px;
     margin-bottom: 0;
+}
+
+/* Ortak FNF Arcade Tuş Stili */
+.lang-btn,
+.music-btn {
+    position: relative;
+    padding: 8px 16px;
+    font-family: 'Bungee', cursive;
+    font-size: 0.88rem;
+    letter-spacing: 0.8px;
+    background: linear-gradient(180deg, #271544 0%, #140a26 100%);
+    color: #cbd5e1;
+    border: 3px solid #000000;
+    border-radius: 12px;
+    box-shadow: 0 5px 0 #000000, inset 0 2px 0 rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s, color 0.2s;
+}
+
+/* Üzerine Gelince (Hover) */
+.lang-btn:hover,
+.music-btn:hover {
+    transform: translateY(-2px) rotate(-1.5deg);
+    color: #ffffff;
+    border-color: var(--fnf-down);
+    box-shadow: 0 7px 0 #000000, 0 0 14px rgba(0, 255, 255, 0.45);
+}
+
+/* Tıklama Hissi (Arcade Tuş Basışı) */
+.lang-btn:active,
+.music-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #000000;
+}
+
+/* Seçili Dil Butonu (Newgrounds Altın & Turkuaz Parlama) */
+.lang-btn.active {
+    background: linear-gradient(180deg, #ffe033 0%, #ffaa00 100%);
+    color: #000000;
+    border-color: #000000;
+    transform: translateY(-2px) rotate(-2deg);
+    box-shadow: 0 6px 0 #000000, 0 0 18px rgba(255, 204, 0, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Dil Butonları Sürekli Dalga (Wave) Animasyonu */
+.lang-btn:nth-child(1) {
+    animation: langWave 1.4s infinite ease-in-out 0.00s;
+}
+
+.lang-btn:nth-child(2) {
+    animation: langWave 1.4s infinite ease-in-out 0.18s;
+}
+
+.lang-btn:nth-child(3) {
+    animation: langWave 1.4s infinite ease-in-out 0.36s;
+}
+
+/* Müzik Açıkken 136 BPM Ritim Dalgası */
+body.music-active .lang-btn:nth-child(1) {
+    animation: langWave 0.441s infinite ease-in-out 0.00s !important;
+}
+
+body.music-active .lang-btn:nth-child(2) {
+    animation: langWave 0.441s infinite ease-in-out 0.11s !important;
+}
+
+body.music-active .lang-btn:nth-child(3) {
+    animation: langWave 0.441s infinite ease-in-out 0.22s !important;
+}
+
+@keyframes langWave {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(-2deg);
+    }
+}
+
+/* Müzik Açıkken (136 BPM Neon Yeşil Nabız Efekti) */
+.music-btn.playing {
+    background: linear-gradient(180deg, #39ff14 0%, #0ec902 100%);
+    color: #000000;
+    border-color: #000000;
+    box-shadow: 0 6px 0 #000000, 0 0 20px rgba(18, 250, 5, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+    animation: musicBtnPulse 0.441s infinite alternate ease-in-out;
+}
+
+@keyframes musicBtnPulse {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    100% {
+        transform: scale(1.06) rotate(-1.5deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .top-controls {
+        justify-content: center;
+    }
 }
 
 .corner-health-icon {
@@ -546,6 +743,7 @@ footer {
     0% {
         transform: scale(1) rotate(0deg);
     }
+
     100% {
         transform: scale(1.08) rotate(4deg);
     }
@@ -553,6 +751,7 @@ footer {
 
 /* Küçük Ekranlarda / Mobilde Üst Üste Binmemesi İçin */
 @media (max-width: 1050px) {
+
     .corner-left-logo img,
     .corner-health-icon img {
         width: 72px;
@@ -568,6 +767,7 @@ footer {
     0% {
         transform: scaleX(-1) scale(1) rotate(0deg);
     }
+
     100% {
         transform: scaleX(-1) scale(1.12) rotate(-5deg);
     }
@@ -626,15 +826,37 @@ footer {
 }
 
 @keyframes fnfBubblePop {
-    0%   { opacity: 0; transform: scale(0.4) rotate(8deg) translateX(20px); }
-    25%  { opacity: 1; transform: scale(1.15) rotate(-4deg) translateX(0); }
-    75%  { opacity: 1; transform: scale(1) rotate(-2deg) translateX(0); }
-    100% { opacity: 0; transform: scale(0.85) rotate(2deg) translateY(-15px); }
+    0% {
+        opacity: 0;
+        transform: scale(0.4) rotate(8deg) translateX(20px);
+    }
+
+    25% {
+        opacity: 1;
+        transform: scale(1.15) rotate(-4deg) translateX(0);
+    }
+
+    75% {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg) translateX(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.85) rotate(2deg) translateY(-15px);
+    }
 }
 
 @keyframes noteFloatUp {
-    0%   { opacity: 1; transform: translate(0, 0) scale(0.8); }
-    100% { opacity: 0; transform: translate(var(--dx), -55px) scale(1.3) rotate(20deg); }
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), -55px) scale(1.3) rotate(20deg);
+    }
 }
 
 /* Sol Üst Logo İçin Neon Mor & Turkuaz Diyalog Balonu */
@@ -671,16 +893,61 @@ footer {
 }
 
 @keyframes fnfLeftBubblePop {
-    0%   { opacity: 0; transform: scale(0.4) rotate(-8deg) translateX(-20px); }
-    25%  { opacity: 1; transform: scale(1.15) rotate(4deg) translateX(0); }
-    75%  { opacity: 1; transform: scale(1) rotate(2deg) translateX(0); }
-    100% { opacity: 0; transform: scale(0.85) rotate(-2deg) translateY(-15px); }
+    0% {
+        opacity: 0;
+        transform: scale(0.4) rotate(-8deg) translateX(-20px);
+    }
+
+    25% {
+        opacity: 1;
+        transform: scale(1.15) rotate(4deg) translateX(0);
+    }
+
+    75% {
+        opacity: 1;
+        transform: scale(1) rotate(2deg) translateX(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.85) rotate(-2deg) translateY(-15px);
+    }
+}
+
+/* 136 BPM Gerçek Ritim Senkronu (1 Beat = 0.441s) */
+body.music-active .beat-title {
+    animation: titleBump 0.441s infinite alternate ease-in-out !important;
+}
+
+body.music-active .corner-health-icon img {
+    animation: fnfCornerBounce 0.441s infinite alternate cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+body.music-active .corner-left-logo img {
+    animation: fnfLeftBounce 0.441s infinite alternate cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+body.music-active .arrow-left {
+    animation: noteBounce 0.441s infinite 0.00s !important;
+}
+
+body.music-active .arrow-down {
+    animation: noteBounce 0.441s infinite 0.11s !important;
+}
+
+body.music-active .arrow-up {
+    animation: noteBounce 0.441s infinite 0.22s !important;
+}
+
+body.music-active .arrow-right {
+    animation: noteBounce 0.441s infinite 0.33s !important;
 }
 
 /* =========================================
    MOBİL & TABLET RESPONSIVE DÜZENLEMELERİ
    ========================================= */
 @media (max-width: 1050px) {
+
     .corner-left-logo,
     .corner-health-icon,
     .beep-bubble,

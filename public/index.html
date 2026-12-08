@@ -18,7 +18,8 @@
     <div class="bg-checkerboard"></div>
 
     <div class="container">
-        <div class="top-bar">
+        <div class="top-controls">
+            <button type="button" id="musicToggleBtn" class="music-btn">🔇 MÜZİK: KAPALI</button>
 
             <div class="lang-switcher">
                 <button type="button" class="lang-btn active" data-lang="tr">🇹🇷 TR</button>
@@ -26,6 +27,8 @@
                 <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
             </div>
         </div>
+
+        <audio id="bgMusic" src="bgm.mp3" loop preload="auto"></audio>
 
         <div class="corner-health-icon" title="Beep Boop!">
             <img src="BFAli.png" alt="FNF Health Icon">

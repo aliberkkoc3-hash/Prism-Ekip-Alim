@@ -2,6 +2,8 @@
   "tr": {
     "badge": "WEEK 1: EKİP ALIM & YETENEK BAŞVURUSU",
     "subtitle": "Sahneye çıkmaya hazır mısın? Tüm soruları ritmi kaçırmadan, eksiksiz ve dürüstçe yanıtla!",
+    "music_off": "🔇 MÜZİK: KAPALI",
+    "music_on": "🎵 MÜZİK: AÇIK",
     "sec1_title": "1. Kişisel ve İletişim Bilgileri",
     "q1_label": "1. Adınız ve Soyadınız (veya Takma Adınız)",
     "q1_ph": "Örn: Boyfriend / Kael",
@@ -75,6 +77,8 @@
   "en": {
     "badge": "WEEK 1: TEAM RECRUITMENT & TALENT APPLICATION",
     "subtitle": "Ready to hit the stage? Answer all questions honestly without missing a beat!",
+    "music_off": "🔇 MUSIC: OFF",
+    "music_on": "🎵 MUSIC: ON",
     "sec1_title": "1. Personal & Contact Information",
     "q1_label": "1. Full Name (or Alias / Nickname)",
     "q1_ph": "Ex: Boyfriend / Kael",
@@ -148,6 +152,8 @@
   "es": {
     "badge": "WEEK 1: RECLUTAMIENTO DE EQUIPO Y TALENTO",
     "subtitle": "¿Listo para subir al escenario? ¡Responde todas las preguntas con sinceridad y sin perder el ritmo!",
+    "music_off": "🔇 MÚSICA: OFF",
+    "music_on": "🎵 MÚSICA: ON",
     "sec1_title": "1. Información Personal y de Contacto",
     "q1_label": "1. Nombre y Apellido (o Apodo / Nickname)",
     "q1_ph": "Ej: Boyfriend / Kael",
