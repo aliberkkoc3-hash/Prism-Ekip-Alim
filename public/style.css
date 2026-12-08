@@ -344,3 +344,144 @@ footer {
     margin-bottom: 25px;
     color: #fff;
 }
+
+/* FNF Dil Seçici Barı */
+.lang-switcher {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.beat-flash {
+    animation: fnfBeatFlash 0.4s ease-out;
+}
+
+.lang-btn {
+    padding: 6px 14px;
+    font-family: 'Bungee', cursive;
+    font-size: 0.85rem;
+    background-color: var(--input-bg);
+    color: var(--text-muted);
+    border: 3px solid var(--stroke-black);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--stroke-black);
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s, color 0.15s;
+}
+
+.lang-btn:hover {
+    transform: translate(-1px, -1px);
+    color: #ffffff;
+}
+
+.lang-btn.active {
+    background-color: var(--fnf-gold);
+    color: #000000;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--stroke-black);
+}
+
+@keyframes fnfBeatFlash {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.85), 10px 10px 0 #000;
+        border-color: #00ffff;
+    }
+    50% {
+        box-shadow: 0 0 35px 10px rgba(194, 75, 153, 0.65), 10px 10px 0 #000;
+        border-color: #ffcc00;
+    }
+    100% {
+        box-shadow: 10px 10px 0 #000;
+        border-color: #000000;
+    }
+}
+
+.text-pop {
+    display: inline-block;
+    animation: wordPop 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.45) both;
+}
+
+@keyframes wordPop {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.92);
+        color: var(--fnf-down);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 1. Bölüm Renklerine Göre Özel Input Parlaması */
+.section-left input:focus, .section-left select:focus, .section-left textarea:focus {
+    border-color: var(--fnf-left);
+    box-shadow: 6px 6px 0 var(--fnf-left);
+}
+.section-down input:focus, .section-down select:focus, .section-down textarea:focus {
+    border-color: var(--fnf-down);
+    box-shadow: 6px 6px 0 var(--fnf-down);
+}
+.section-up input:focus, .section-up select:focus, .section-up textarea:focus {
+    border-color: var(--fnf-up);
+    box-shadow: 6px 6px 0 var(--fnf-up);
+}
+.section-right input:focus, .section-right select:focus, .section-right textarea:focus {
+    border-color: var(--fnf-right);
+    box-shadow: 6px 6px 0 var(--fnf-right);
+}
+
+/* 2. Sabit FNF Combo Sayacı (Sağ Alt Köşe) */
+.combo-hud {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--card-bg);
+    border: 3px solid var(--stroke-black);
+    box-shadow: 5px 5px 0 var(--stroke-black);
+    border-radius: 14px;
+    padding: 10px 18px;
+    z-index: 90;
+    text-align: center;
+    pointer-events: none;
+    transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.combo-hud.bump {
+    transform: scale(1.2) rotate(-4deg);
+}
+
+.combo-label {
+    font-family: 'Bungee', cursive;
+    font-size: 0.75rem;
+    color: var(--fnf-gold);
+    display: block;
+}
+
+.combo-count {
+    font-family: 'Bungee', cursive;
+    font-size: 1.5rem;
+    color: var(--fnf-down);
+    -webkit-text-stroke: 1.5px var(--stroke-black);
+}
+
+/* 3. Sahneye Kayarak Giriş Animasyonu */
+.form-section {
+    animation: stageSlideIn 0.5s ease-out both;
+}
+.section-left  { animation-delay: 0.05s; }
+.section-down  { animation-delay: 0.15s; }
+.section-up    { animation-delay: 0.25s; }
+.section-right { animation-delay: 0.35s; }
+
+@keyframes stageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

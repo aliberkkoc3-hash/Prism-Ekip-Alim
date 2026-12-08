@@ -1,138 +1,124 @@
 {
   "Topluluk Yöneticisi / Moderatör": {
-    "title": "🛡️ MODERATOR BOSS BATTLE — EK DEĞERLENDİRME",
-    "description": "Bu rolü seçtiğin için aşağıdaki topluluk yönetimi ve kriz senaryolarını da geçmen gerekiyor!",
-    "questions": [
-      {
-        "id": "mod_01_bots",
-        "label": "Daha önce hangi moderasyon botlarını (Dyno, Carl-bot, MEE6, Sapphire vb.) aktif olarak yönettiniz?",
-        "type": "text",
-        "placeholder": "Örn: Carl-bot oto-mod kurulumu, Dyno log sistemleri...",
-        "required": true
-      },
-      {
-        "id": "mod_02_experience",
-        "label": "Daha önce kaç kişilik sunucularda moderatörlük veya yöneticilik yaptınız?",
-        "type": "select",
-        "options": [
-          "Daha önce yetkili olmadım",
-          "100 - 500 üyeli sunucu",
-          "500 - 2.000 üyeli sunucu",
-          "2.000+ üyeli büyük topluluk"
-        ],
-        "required": true
-      },
-      {
-        "id": "mod_03_scenario_raid",
-        "label": "Senaryo 1: Sunucuya aniden spam/raid saldırısı başladı ve üst yetkililer çevrimdışı. İlk 30 saniyede ne yaparsınız?",
-        "type": "textarea",
-        "placeholder": "Adım adım aksiyon planınızı yazın...",
-        "required": true
-      },
-      {
-        "id": "mod_04_scenario_drama",
-        "label": "Senaryo 2: Sunucunun çok aktif ve sevilen bir üyesi, yeni gelen bir üyeye hakaret ediyor. Nasıl bir yol izlersiniz?",
-        "type": "textarea",
-        "placeholder": "Tarafsızlık ve kural uygulama yaklaşımınızı anlatın...",
-        "required": true
-      },
-      {
-        "id": "mod_05_event_idea",
-        "label": "Topluluğu aktif tutmak için düzenleyebileceğiniz yaratıcı bir etkinlik fikri paylaşın.",
-        "type": "textarea",
-        "placeholder": "Örn: FNF Turnuvası, çekiliş, geliştirici soru-cevap gecesi...",
-        "required": true
-      }
-    ]
+    "tr": {
+      "title": "🛡️ MODERATOR BOSS BATTLE — EK DEĞERLENDİRME",
+      "description": "Bu rolü seçtiğin için aşağıdaki topluluk yönetimi ve kriz senaryolarını da geçmen gerekiyor!",
+      "questions": [
+        { "id": "mod_01_bots", "label": "Daha önce hangi moderasyon botlarını (Dyno, Carl-bot, MEE6, Sapphire vb.) aktif olarak yönettiniz?", "type": "text", "placeholder": "Örn: Carl-bot oto-mod kurulumu, Dyno log sistemleri...", "required": true },
+        { "id": "mod_02_experience", "label": "Daha önce kaç kişilik sunucularda moderatörlük veya yöneticilik yaptınız?", "type": "select", "options": ["Daha önce yetkili olmadım", "100 - 500 üyeli sunucu", "500 - 2.000 üyeli sunucu", "2.000+ üyeli büyük topluluk"], "required": true },
+        { "id": "mod_03_scenario_raid", "label": "Senaryo 1: Sunucuya aniden spam/raid saldırısı başladı ve üst yetkililer çevrimdışı. İlk 30 saniyede ne yaparsınız?", "type": "textarea", "placeholder": "Adım adım aksiyon planınızı yazın...", "required": true },
+        { "id": "mod_04_scenario_drama", "label": "Senaryo 2: Sunucunun çok aktif ve sevilen bir üyesi, yeni gelen bir üyeye hakaret ediyor. Nasıl bir yol izlersiniz?", "type": "textarea", "placeholder": "Tarafsızlık ve kural uygulama yaklaşımınızı anlatın...", "required": true },
+        { "id": "mod_05_event_idea", "label": "Topluluğu aktif tutmak için düzenleyebileceğiniz yaratıcı bir etkinlik fikri paylaşın.", "type": "textarea", "placeholder": "Örn: FNF Turnuvası, çekiliş, geliştirici soru-cevap gecesi...", "required": true }
+      ]
+    },
+    "en": {
+      "title": "🛡️ MODERATOR BOSS BATTLE — EXTRA EVALUATION",
+      "description": "Since you selected this role, you must also pass these community management and crisis scenarios!",
+      "questions": [
+        { "id": "mod_01_bots", "label": "Which moderation bots (Dyno, Carl-bot, MEE6, Sapphire, etc.) have you actively managed?", "type": "text", "placeholder": "Ex: Carl-bot automod setup, Dyno logging...", "required": true },
+        { "id": "mod_02_experience", "label": "What size servers have you moderated or managed before?", "type": "select", "options": ["Never been staff before", "100 - 500 members", "500 - 2,000 members", "2,000+ large community"], "required": true },
+        { "id": "mod_03_scenario_raid", "label": "Scenario 1: A sudden spam/raid attack starts while higher staff are offline. What do you do in the first 30 seconds?", "type": "textarea", "placeholder": "Write your step-by-step action plan...", "required": true },
+        { "id": "mod_04_scenario_drama", "label": "Scenario 2: A very active and popular member insults a newcomer. How do you handle it?", "type": "textarea", "placeholder": "Explain your neutrality and rule enforcement approach...", "required": true },
+        { "id": "mod_05_event_idea", "label": "Share a creative event idea to keep the community active.", "type": "textarea", "placeholder": "Ex: FNF Tournament, giveaway, dev Q&A night...", "required": true }
+      ]
+    },
+    "es": {
+      "title": "🛡️ MODERATOR BOSS BATTLE — EVALUACIÓN EXTRA",
+      "description": "Como elegiste este rol, ¡también debes superar estos escenarios de gestión comunitaria y crisis!",
+      "questions": [
+        { "id": "mod_01_bots", "label": "¿Qué bots de moderación (Dyno, Carl-bot, MEE6, Sapphire, etc.) has configurado o gestionado?", "type": "text", "placeholder": "Ej: Configuración de automod en Carl-bot, logs de Dyno...", "required": true },
+        { "id": "mod_02_experience", "label": "¿De qué tamaño eran los servidores que has moderado o administrado?", "type": "select", "options": ["Nunca he sido staff", "100 - 500 miembros", "500 - 2,000 miembros", "Comunidad grande de +2,000 miembros"], "required": true },
+        { "id": "mod_03_scenario_raid", "label": "Escenario 1: Comienza un ataque repentino de spam/raid y los administradores están desconectados. ¿Qué haces en los primeros 30 segundos?", "type": "textarea", "placeholder": "Escribe tu plan de acción paso a paso...", "required": true },
+        { "id": "mod_04_scenario_drama", "label": "Escenario 2: Un miembro muy activo y querido insulta a un usuario nuevo. ¿Cómo lo manejas?", "type": "textarea", "placeholder": "Explica tu imparcialidad y aplicación de reglas...", "required": true },
+        { "id": "mod_05_event_idea", "label": "Comparte una idea creativa de evento para mantener activa a la comunidad.", "type": "textarea", "placeholder": "Ej: Torneo de FNF, sorteos, noche de preguntas con los devs...", "required": true }
+      ]
+    }
   },
   "FNF Mini Modder": {
-    "title": "🎤 FNF MINI MODDER — HIZ & PROTOTİP TESTİ",
-    "description": "Kısa sürede eğlenceli ve akıcı mini modlar çıkarabilmek için teknik bilgini ölçelim!",
-    "questions": [
-      {
-        "id": "minimod_01_engine",
-        "label": "Hangi FNF motorlarına (Psych Engine, Codename Engine, V-Slice, Kade vb.) hakimsiniz?",
-        "type": "text",
-        "placeholder": "Örn: Psych Engine 0.7.3 Lua & HScript...",
-        "required": true
-      },
-      {
-        "id": "minimod_02_skills",
-        "label": "Bir mini modda tek başınıza hangi kısımları halledebilirsiniz? (Kod, Chart, Portlama, UI vb.)",
-        "type": "textarea",
-        "placeholder": "Örn: Stage ekleme, karakter JSON ayarları, basit event kodlama ve chart...",
-        "required": true
-      },
-      {
-        "id": "minimod_03_speed",
-        "label": "1 şarkılık temel bir mini modu (assetler hazırsa) ortalama kaç günde oynanabilir hale getirirsiniz?",
-        "type": "select",
-        "options": [
-          "1 - 2 Gün",
-          "3 - 5 Gün",
-          "1 Hafta",
-          "1 Haftadan Fazla"
-        ],
-        "required": true
-      }
-    ]
+    "tr": {
+      "title": "⚡ FNF MINI MODDER — EK DEĞERLENDİRME",
+      "description": "One-shot ve mini mod geliştirme becerilerini ölçmemiz için aşağıdaki soruları yanıtla!",
+      "questions": [
+        { "id": "minimod_01_engine", "label": "Hangi FNF motorlarına (Psych Engine, Codename Engine, Kade, V-Slice) hakimsiniz?", "type": "text", "placeholder": "Örn: Psych Engine 0.7.3 Lua & HScript...", "required": true },
+        { "id": "minimod_02_skills", "label": "Tek başınıza bir mini modun hangi kısımlarını (Kodlama, Chart, Stage ekleme, Menü) yapabiliyorsunuz?", "type": "textarea", "placeholder": "Yaptığınız işleri kısaca sıralayın...", "required": true },
+        { "id": "minimod_03_speed", "label": "Hazır müzik ve sprite verilen 1 şarkılık bir mini modu ortalama kaç günde çalışır hale getirirsiniz?", "type": "select", "options": ["1 - 2 Gün içinde", "3 - 5 Gün içinde", "1 Hafta içinde", "1 Haftadan uzun sürer"], "required": true }
+      ]
+    },
+    "en": {
+      "title": "⚡ FNF MINI MODDER — EXTRA EVALUATION",
+      "description": "Answer these questions so we can gauge your one-shot and mini-mod development skills!",
+      "questions": [
+        { "id": "minimod_01_engine", "label": "Which FNF engines (Psych Engine, Codename Engine, Kade, V-Slice) are you proficient in?", "type": "text", "placeholder": "Ex: Psych Engine 0.7.3 Lua & HScript...", "required": true },
+        { "id": "minimod_02_skills", "label": "Which parts of a mini-mod (Coding, Charting, Stage setup, Menus) can you handle solo?", "type": "textarea", "placeholder": "Briefly list what you can do...", "required": true },
+        { "id": "minimod_03_speed", "label": "Given ready music and sprites, how many days does it take you to build a playable 1-song mini-mod?", "type": "select", "options": ["Within 1 - 2 Days", "Within 3 - 5 Days", "Within 1 Week", "More than 1 Week"], "required": true }
+      ]
+    },
+    "es": {
+      "title": "⚡ FNF MINI MODDER — EVALUACIÓN EXTRA",
+      "description": "¡Responde estas preguntas para evaluar tus habilidades creando one-shots y mini-mods!",
+      "questions": [
+        { "id": "minimod_01_engine", "label": "¿Qué motores de FNF (Psych Engine, Codename Engine, Kade, V-Slice) dominas?", "type": "text", "placeholder": "Ej: Psych Engine 0.7.3 Lua & HScript...", "required": true },
+        { "id": "minimod_02_skills", "label": "¿Qué partes de un mini-mod (Programación, Charting, Stages, Menús) puedes hacer tú solo?", "type": "textarea", "placeholder": "Enumera brevemente lo que sabes hacer...", "required": true },
+        { "id": "minimod_03_speed", "label": "Con música y sprites listos, ¿en cuántos días puedes armar un mini-mod jugable de 1 canción?", "type": "select", "options": ["En 1 - 2 Días", "En 3 - 5 Días", "En 1 Semana", "Tarda más de 1 Semana"], "required": true }
+      ]
+    }
   },
   "FNF Mod Türkçe Yama": {
-    "title": "🇹🇷 FNF MOD TÜRKÇE YAMA — ÇEVİRİ & YERELLEŞTİRME TESTİ",
-    "description": "Modların hikayesini ve esprilerini Türk oyunculara en doğal şekilde aktarmak için birkaç soru!",
-    "questions": [
-      {
-        "id": "tr_01_english",
-        "label": "İngilizce okuma/anlama ve argo/mizah (slang) çevirisi seviyeniz nedir?",
-        "type": "select",
-        "options": [
-          "Orta Seviye (Sözlük/Çeviri desteğiyle)",
-          "İyi Seviye (Diyalogları rahatça çevirebilirim)",
-          "Çok İyi / Akıcı (Kültürel uyarlama ve espri çevirisi yapabilirim)"
-        ],
-        "required": true
-      },
-      {
-        "id": "tr_02_tech",
-        "label": "FNF mod dosyalarında diyalog (.json / .txt), altyazı (Lua) veya görsel üzerindeki yazıları (Photoshop/Animate) düzenleyebilir misiniz?",
-        "type": "textarea",
-        "placeholder": "Hangi dosya türlerini veya görselleri Türkçeleştirebildiğinizi yazın...",
-        "required": true
-      },
-      {
-        "id": "tr_03_sample",
-        "label": "Örnek Çeviri: 'Yo, beep boop! You think you can out-rap me on my own turf? Bring it on, little man!' cümlesini FNF atmosferine uygun Türkçeleştirin:",
-        "type": "textarea",
-        "placeholder": "Çevirinizi buraya yazın...",
-        "required": true
-      }
-    ]
+    "tr": {
+      "title": "🌍 FNF TÜRKÇE YAMA & YERELLEŞTİRME — EK DEĞERLENDİRME",
+      "description": "Mod diyalogları, menüler ve şarkı sözü çevirileri için aşağıdaki soruları doldur!",
+      "questions": [
+        { "id": "tr_01_english", "label": "İngilizce seviyenizi ve oyun/argo terimlerine hakimiyetinizi nasıl değerlendirirsiniz?", "type": "select", "options": ["Orta (B1) — Sözlük/çeviri desteğiyle hallederim", "İyi (B2) — Çoğu diyaloğu rahatça çeviririm", "İleri (C1/C2) — Deyimleri ve esprileri birebir uyarlarım"], "required": true },
+        { "id": "tr_02_technical", "label": "Lua/JSON dosyalarındaki diyalogları düzenleme veya Türkçe karakter (ğ, ü, ş, ı, ö, ç) font sorunu çözme deneyiminiz var mı?", "type": "textarea", "placeholder": "Varsa daha önce çevirdiğiniz modlardan bahsedin...", "required": true },
+        { "id": "tr_03_sample", "label": "Örnek Çeviri Testi: 'Yo Boyfriend, you think you got the bars to beat me on my own turf? Bring it on!' cümlesini FNF atmosferine uygun Türkçe'ye çevirin.", "type": "textarea", "placeholder": "Doğal ve oyuna yakışan bir çeviri yazın...", "required": true }
+      ]
+    },
+    "en": {
+      "title": "🌍 FNF TURKISH PATCH & LOCALIZATION — EXTRA EVALUATION",
+      "description": "Fill out these questions regarding mod dialogues, menus, and lyric translations!",
+      "questions": [
+        { "id": "tr_01_english", "label": "How would you rate your English level and command of gaming/slang terms?", "type": "select", "options": ["Intermediate (B1) — With dictionary support", "Upper-Intermediate (B2) — Comfortable with most dialogues", "Advanced (C1/C2) — Native-level adaptation of idioms & jokes"], "required": true },
+        { "id": "tr_02_technical", "label": "Do you have experience editing dialogues in Lua/JSON files or fixing Turkish font characters (ğ, ü, ş, ı, ö, ç)?", "type": "textarea", "placeholder": "Mention any mods you previously translated...", "required": true },
+        { "id": "tr_03_sample", "label": "Sample Translation Test: Translate 'Yo Boyfriend, you think you got the bars to beat me on my own turf? Bring it on!' into natural FNF-style Turkish.", "type": "textarea", "placeholder": "Write a natural translation...", "required": true }
+      ]
+    },
+    "es": {
+      "title": "🌍 PARCHE TURCO Y LOCALIZACIÓN FNF — EVALUACIÓN EXTRA",
+      "description": "¡Completa estas preguntas sobre diálogos de mods, menús y traducción!",
+      "questions": [
+        { "id": "tr_01_english", "label": "¿Cómo evalúas tu nivel de inglés/turco y dominio de jerga gamer?", "type": "select", "options": ["Intermedio (B1)", "Intermedio-Alto (B2)", "Avanzado (C1/C2)"], "required": true },
+        { "id": "tr_02_technical", "label": "¿Tienes experiencia editando diálogos en archivos Lua/JSON o arreglando fuentes?", "type": "textarea", "placeholder": "Menciona mods que hayas traducido...", "required": true },
+        { "id": "tr_03_sample", "label": "Prueba de traducción: Traduce 'Yo Boyfriend, you think you got the bars to beat me on my own turf? Bring it on!' al turco estilo FNF.", "type": "textarea", "placeholder": "Escribe una traducción natural...", "required": true }
+      ]
+    }
   },
   "FNF Charter": {
-    "title": "⬅⬇⬆➡ FNF CHARTER — RİTİM & SYNC DEĞERLENDİRMESİ",
-    "description": "Oyunculara 'SICK!!' hissi veren akıcı ve adil chartlar hazırlamak için detayları paylaş!",
-    "questions": [
-      {
-        "id": "chart_01_style",
-        "label": "Hangi tarz şarkılarda chart yapmayı daha çok seviyorsunuz?",
-        "type": "text",
-        "placeholder": "Örn: Hızlı/Spammy (Dave & Bambi tarzı), Teknik/Stream, Hikaye/Chill, Modchartlı...",
-        "required": true
-      },
-      {
-        "id": "chart_02_tools",
-        "label": "Chart yaparken hangi editörleri kullanıyorsunuz? (Psych Chart Editor, ArrowVortex, Moon4K vb.)",
-        "type": "text",
-        "placeholder": "Örn: ArrowVortex + Psych Engine Chart Editor...",
-        "required": true
-      },
-      {
-        "id": "chart_03_quality",
-        "label": "İyi bir chart ile kötü/haksız (overcharted) bir chart arasındaki en önemli fark sizce nedir?",
-        "type": "textarea",
-        "placeholder": "BPM uyumu, el yormayan patternler, vokal takibi vb. düşüncelerinizi yazın...",
-        "required": true
-      }
-    ]
+    "tr": {
+      "title": "🎹 FNF CHARTER — EK DEĞERLENDİRME",
+      "description": "Ritim ve note yerleşimi kaliteni anlamamız için aşağıdaki soruları yanıtla!",
+      "questions": [
+        { "id": "chart_01_bpm", "label": "BPM değişimleri (BPM Changes), Scroll Speed efektleri ve kamera odakları (Camera Movement) konusunda ne kadar deneyimlisiniz?", "type": "textarea", "placeholder": "Chart editörü kullanım deneyiminizi anlatın...", "required": true },
+        { "id": "chart_02_style", "label": "Genellikle hangi tarz chartlar yapıyorsunuz? (Spammy/Dave & Bambi tarzı mı, yoksa dengeli/ritmik resmi FNF tarzı mı?)", "type": "text", "placeholder": "Örn: Dengeli, ritim odaklı ve oynanabilir chartlar...", "required": true },
+        { "id": "chart_03_video", "label": "Yaptığınız bir chartın oynanış videosu (YouTube / Google Drive linki) varsa paylaşın:", "type": "url", "placeholder": "https://...", "required": false }
+      ]
+    },
+    "en": {
+      "title": "🎹 FNF CHARTER — EXTRA EVALUATION",
+      "description": "Answer these questions so we can evaluate your rhythm and note placement quality!",
+      "questions": [
+        { "id": "chart_01_bpm", "label": "How experienced are you with BPM Changes, Scroll Speed effects, and Camera Movements?", "type": "textarea", "placeholder": "Describe your chart editor experience...", "required": true },
+        { "id": "chart_02_style", "label": "What style of charts do you usually make? (Spammy/Dave & Bambi style, or balanced/rhythmic official FNF style?)", "type": "text", "placeholder": "Ex: Balanced, rhythm-focused, and fun to play...", "required": true },
+        { "id": "chart_03_video", "label": "If you have a showcase video (YouTube / Google Drive link) of your chart, share it here:", "type": "url", "placeholder": "https://...", "required": false }
+      ]
+    },
+    "es": {
+      "title": "🎹 FNF CHARTER — EVALUACIÓN EXTRA",
+      "description": "¡Responde estas preguntas para evaluar tu ritmo y calidad al hacer charts!",
+      "questions": [
+        { "id": "chart_01_bpm", "label": "¿Qué tanta experiencia tienes con cambios de BPM, efectos de Scroll Speed y movimientos de cámara?", "type": "textarea", "placeholder": "Describe tu experiencia usando el chart editor...", "required": true },
+        { "id": "chart_02_style", "label": "¿Qué estilo de charts sueles hacer? (¿Estilo Spammy/Dave & Bambi, o estilo rítmico y equilibrado tipo FNF oficial?)", "type": "text", "placeholder": "Ej: Charts equilibrados, rítmicos y divertidos...", "required": true },
+        { "id": "chart_03_video", "label": "Si tienes un video mostrando uno de tus charts (YouTube / Google Drive), compártelo aquí:", "type": "url", "placeholder": "https://...", "required": false }
+      ]
+    }
   }
 }

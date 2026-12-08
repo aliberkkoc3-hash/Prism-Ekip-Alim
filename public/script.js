@@ -1,198 +1,280 @@
-const FALLBACK_QUESTIONS = {
-    "Topluluk Yöneticisi / Moderatör": {
-        title: "🛡️ MODERATOR BOSS BATTLE — EK DEĞERLENDİRME",
-        description: "Bu rolü seçtiğin için aşağıdaki topluluk yönetimi ve kriz senaryolarını da geçmen gerekiyor!",
-        questions: [
-            { id: "mod_01_bots", label: "Daha önce hangi moderasyon botlarını (Dyno, Carl-bot, MEE6, Sapphire vb.) aktif olarak yönettiniz?", type: "text", placeholder: "Örn: Carl-bot oto-mod kurulumu, Dyno log sistemleri...", required: true },
-            { id: "mod_02_experience", label: "Daha önce kaç kişilik sunucularda moderatörlük veya yöneticilik yaptınız?", type: "select", options: ["Daha önce yetkili olmadım", "100 - 500 üyeli sunucu", "500 - 2.000 üyeli sunucu", "2.000+ üyeli büyük topluluk"], required: true },
-            { id: "mod_03_scenario_raid", label: "Senaryo 1: Sunucuya aniden spam/raid saldırısı başladı ve üst yetkililer çevrimdışı. İlk 30 saniyede ne yaparsınız?", type: "textarea", placeholder: "Adım adım aksiyon planınızı yazın...", required: true },
-            { id: "mod_04_scenario_drama", label: "Senaryo 2: Sunucunun çok aktif ve sevilen bir üyesi, yeni gelen bir üyeye hakaret ediyor. Nasıl bir yol izlersiniz?", type: "textarea", placeholder: "Tarafsızlık ve kural uygulama yaklaşımınızı anlatın...", required: true },
-            { id: "mod_05_event_idea", label: "Topluluğu aktif tutmak için düzenleyebileceğiniz yaratıcı bir etkinlik fikri paylaşın.", type: "textarea", placeholder: "Örn: FNF Turnuvası, çekiliş, geliştirici soru-cevap gecesi...", required: true }
-        ]
-    },
-    "FNF Mini Modder": {
-        title: "⚡ FNF MINI MODDER — EK DEĞERLENDİRME",
-        description: "One-shot ve mini mod geliştirme becerilerini ölçmemiz için aşağıdaki soruları yanıtla!",
-        questions: [
-            { id: "minimod_01_engine", label: "Hangi FNF motorlarına (Psych Engine, Codename Engine, Kade, V-Slice) hakimsiniz?", type: "text", placeholder: "Örn: Psych Engine 0.7.3 Lua & HScript...", required: true },
-            { id: "minimod_02_skills", label: "Tek başınıza bir mini modun hangi kısımlarını (Kodlama, Chart, Stage ekleme, Menü) yapabiliyorsunuz?", type: "textarea", placeholder: "Yaptığınız işleri kısaca sıralayın...", required: true },
-            { id: "minimod_03_speed", label: "Hazır müzik ve sprite verilen 1 şarkılık bir mini modu ortalama kaç günde çalışır hale getirirsiniz?", type: "select", options: ["1 - 2 Gün içinde", "3 - 5 Gün içinde", "1 Hafta içinde", "1 Haftadan uzun sürer"], required: true }
-        ]
-    },
-    "FNF Mod Türkçe Yama": {
-        title: "🌍 FNF TÜRKÇE YAMA & YERELLEŞTİRME — EK DEĞERLENDİRME",
-        description: "Mod diyalogları, menüler ve şarkı sözü çevirileri için aşağıdaki soruları doldur!",
-        questions: [
-            { id: "tr_01_english", label: "İngilizce seviyenizi ve oyun/argo terimlerine hakimiyetinizi nasıl değerlendirirsiniz?", type: "select", options: ["Orta (B1) — Sözlük/çeviri desteğiyle hallederim", "İyi (B2) — Çoğu diyaloğu rahatça çeviririm", "İleri (C1/C2) — Deyimleri ve esprileri birebir uyarlarım"], required: true },
-            { id: "tr_02_technical", label: "Lua/JSON dosyalarındaki diyalogları düzenleme veya Türkçe karakter (ğ, ü, ş, ı, ö, ç) font sorunu çözme deneyiminiz var mı?", type: "textarea", placeholder: "Varsa daha önce çevirdiğiniz modlardan bahsedin...", required: true },
-            { id: "tr_03_sample", label: "Örnek Çeviri Testi: 'Yo Boyfriend, you think you got the bars to beat me on my own turf? Bring it on!' cümlesini FNF atmosferine uygun Türkçe'ye çevirin.", type: "textarea", placeholder: "Doğal ve oyuna yakışan bir çeviri yazın...", required: true }
-        ]
-    },
-    "FNF Charter": {
-        title: "🎹 FNF CHARTER — EK DEĞERLENDİRME",
-        description: "Ritim ve note yerleşimi kaliteni anlamamız için aşağıdaki soruları yanıtla!",
-        questions: [
-            { id: "chart_01_bpm", label: "BPM değişimleri (BPM Changes), Scroll Speed efektleri ve kamera odakları (Camera Movement) konusunda ne kadar deneyimlisiniz?", type: "textarea", placeholder: "Chart editörü kullanım deneyiminizi anlatın...", required: true },
-            { id: "chart_02_style", label: "Genellikle hangi tarz chartlar yapıyorsunuz? (Spammy/Dave & Bambi tarzı mı, yoksa dengeli/ritmik resmi FNF tarzı mı?)", type: "text", placeholder: "Örn: Dengeli, ritim odaklı ve oynanabilir chartlar...", required: true },
-            { id: "chart_03_video", label: "Yaptığınız bir chartın oynanış videosu (YouTube / Google Drive linki) varsa paylaşın:", type: "url", placeholder: "https://...", required: false }
-        ]
-    }
-};
-
+let currentLang = "tr";
+let langData = {};
 let roleQuestionsData = {};
 
 document.addEventListener("DOMContentLoaded", async () => {
-    try {
-        const response = await fetch("questions.json");
-        if (!response.ok) throw new Error("JSON dosyası okunamadı");
-        roleQuestionsData = await response.json();
-    } catch (error) {
-        roleQuestionsData = FALLBACK_QUESTIONS;
-    }
+  try {
+    const [langRes, qRes] = await Promise.all([
+      fetch("lang.json"),
+      fetch("questions.json")
+    ]);
+    if (langRes.ok) langData = await langRes.json();
+    if (qRes.ok) roleQuestionsData = await qRes.json();
+  } catch (error) {
+    console.error("Dil veya soru dosyaları yüklenemedi:", error);
+  }
 
-    initFormLogic();
-    initArrowInteractive();
+  initLanguageSwitcher();
+  initFormLogic();
+  initArrowInteractive();
+
+  const browserLang = (navigator.language || "tr").slice(0, 2).toLowerCase();
+  if (["tr", "en", "es"].includes(browserLang) && browserLang !== "tr") {
+    currentLang = browserLang;
+    document.getElementById("selectedLanguageInput").value = currentLang;
+    document.querySelectorAll(".lang-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
+    });
+    applyLanguage(currentLang);
+  }
 });
 
-function initArrowInteractive() {
-    const arrows = document.querySelectorAll(".arrow");
-    arrows.forEach(arrow => {
-        arrow.addEventListener("click", () => {
-            arrow.style.transform = "scale(1.35)";
-            setTimeout(() => {
-                arrow.style.transform = "";
-            }, 150);
-        });
+function initLanguageSwitcher() {
+  const langBtns = document.querySelectorAll(".lang-btn");
+  const langInput = document.getElementById("selectedLanguageInput");
+
+  langBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const selected = btn.getAttribute("data-lang");
+      if (selected === currentLang) return;
+
+      currentLang = selected;
+      if (langInput) langInput.value = currentLang;
+
+      langBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      applyLanguage(currentLang);
+
+      // Eğer o an açık bir dinamik rol formu varsa onu da yeni dilde yeniden çiz
+      const deptSelect = document.getElementById("departmentSelect");
+      const dynamicContainer = document.getElementById("dynamicRoleContainer");
+      if (deptSelect && deptSelect.value) {
+        renderDynamicQuestions(deptSelect.value, dynamicContainer);
+      }
     });
+  });
+}
+
+function applyLanguage(lang) {
+  const dict = langData[lang];
+  if (!dict) return;
+
+  // 1. Ana kutuda neon flaş patlat
+  const container = document.querySelector(".container");
+  if (container) {
+    container.classList.remove("beat-flash");
+    void container.offsetWidth;
+    container.classList.add("beat-flash");
+  }
+
+  // 2. Üstteki 4 oku soldan sağa sırayla vurdur
+  const arrows = document.querySelectorAll(".arrow");
+  arrows.forEach((arrow, i) => {
+    setTimeout(() => {
+      arrow.style.transform = "scale(1.35) rotate(-8deg)";
+      setTimeout(() => { arrow.style.transform = ""; }, 130);
+    }, i * 45);
+  });
+
+  // 3. Metinleri yukarıdan aşağıya dalga (cascade) halinde değiştir
+  const textElements = document.querySelectorAll("[data-i18n]");
+  textElements.forEach((el, index) => {
+    const key = el.getAttribute("data-i18n");
+    if (!dict[key]) return;
+
+    setTimeout(() => {
+      el.textContent = dict[key];
+      el.classList.remove("text-pop");
+      void el.offsetWidth;
+      el.classList.add("text-pop");
+    }, Math.min(index * 12, 220));
+  });
+
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const key = el.getAttribute("data-i18n-ph");
+    if (dict[key]) el.placeholder = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-label]").forEach(el => {
+    const key = el.getAttribute("data-i18n-label");
+    if (dict[key]) el.label = dict[key];
+  });
+}
+
+function initArrowInteractive() {
+  const arrows = document.querySelectorAll(".arrow");
+  arrows.forEach(arrow => {
+    arrow.addEventListener("click", () => {
+      arrow.style.transform = "scale(1.35)";
+      setTimeout(() => {
+        arrow.style.transform = "";
+      }, 150);
+    });
+  });
 }
 
 function initFormLogic() {
-    const departmentSelect = document.getElementById("departmentSelect");
-    const dynamicContainer = document.getElementById("dynamicRoleContainer");
-    const form = document.getElementById("prismForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const sickOverlay = document.getElementById("sickOverlay");
-    const ratingTitle = document.getElementById("ratingTitle");
-    const ratingMessage = document.getElementById("ratingMessage");
-    const closeSickBtn = document.getElementById("closeSickBtn");
+  const departmentSelect = document.getElementById("departmentSelect");
+  const dynamicContainer = document.getElementById("dynamicRoleContainer");
+  const form = document.getElementById("prismForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const sickOverlay = document.getElementById("sickOverlay");
+  const ratingTitle = document.getElementById("ratingTitle");
+  const ratingMessage = document.getElementById("ratingMessage");
+  const closeSickBtn = document.getElementById("closeSickBtn");
 
-    departmentSelect.addEventListener("change", (e) => {
-        renderDynamicQuestions(e.target.value, dynamicContainer);
-    });
+  departmentSelect.addEventListener("change", (e) => {
+    renderDynamicQuestions(e.target.value, dynamicContainer);
+  });
 
-    form.addEventListener("submit", async (e) => {
-        e.preventDefault();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-        const originalBtnText = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = "LOADING SONG... GÖNDERİLİYOR...";
+    const dict = langData[currentLang] || {};
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = dict.loading_btn || "LOADING SONG...";
 
-        const formData = new FormData(form);
-        const payload = Object.fromEntries(formData.entries());
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
 
-        try {
-            const response = await fetch("/api/basvuru", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
+    try {
+      const response = await fetch("/api/basvuru", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
 
-            const result = await response.json();
+      const result = await response.json();
 
-            if (result.success) {
-                if (ratingTitle) {
-                    ratingTitle.textContent = "SICK!!";
-                    ratingTitle.classList.remove("shit");
-                }
-                if (ratingMessage) {
-                    ratingMessage.textContent = "Başvurun ritmi hiç kaçırmadan e-posta kutumuza ulaştı!";
-                }
-                sickOverlay.classList.remove("hidden");
-                form.reset();
-                dynamicContainer.innerHTML = "";
-                dynamicContainer.classList.add("hidden");
-            } else {
-                throw new Error(result.message || "Gönderim başarısız oldu.");
-            }
-        } catch (error) {
-            if (ratingTitle) {
-                ratingTitle.textContent = "MISS!!";
-                ratingTitle.classList.add("shit");
-                ratingMessage.textContent = "Sunucu hatası oluştu: " + error.message;
-                sickOverlay.classList.remove("hidden");
-            } else {
-                alert("Gönderim hatası: " + error.message);
-            }
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalBtnText;
+      if (result.success) {
+        if (ratingTitle) {
+          ratingTitle.textContent = "SICK!!";
+          ratingTitle.classList.remove("shit");
         }
-    });
+        if (ratingMessage) {
+          ratingMessage.textContent = dict.sick_msg || "Başvurun ulaştı!";
+        }
+        sickOverlay.classList.remove("hidden");
+        form.reset();
+        document.getElementById("selectedLanguageInput").value = currentLang;
+        dynamicContainer.innerHTML = "";
+        dynamicContainer.classList.add("hidden");
+      } else {
+        throw new Error(result.message || "Error");
+      }
+    } catch (error) {
+      if (ratingTitle) {
+        ratingTitle.textContent = "MISS!!";
+        ratingTitle.classList.add("shit");
+        ratingMessage.textContent = "Error: " + error.message;
+        sickOverlay.classList.remove("hidden");
+      } else {
+        alert("Error: " + error.message);
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
+  });
 
-    closeSickBtn.addEventListener("click", () => {
-        sickOverlay.classList.add("hidden");
-    });
+  closeSickBtn.addEventListener("click", () => {
+    sickOverlay.classList.add("hidden");
+  });
 }
 
 function renderDynamicQuestions(role, container) {
-    container.innerHTML = "";
+  container.innerHTML = "";
 
-    if (!roleQuestionsData[role]) {
-        container.classList.add("hidden");
-        return;
+  if (!roleQuestionsData[role]) {
+    container.classList.add("hidden");
+    return;
+  }
+
+  const roleData = roleQuestionsData[role][currentLang] || roleQuestionsData[role]["tr"];
+  if (!roleData) {
+    container.classList.add("hidden");
+    return;
+  }
+
+  container.classList.remove("hidden");
+
+  const titleEl = document.createElement("h3");
+  titleEl.textContent = roleData.title;
+  container.appendChild(titleEl);
+
+  const descEl = document.createElement("p");
+  descEl.className = "sub-desc";
+  descEl.textContent = roleData.description;
+  container.appendChild(descEl);
+
+  const selectPlaceholder = (langData[currentLang] && langData[currentLang].select_default) || "Seçiniz...";
+
+  roleData.questions.forEach((q, index) => {
+    const group = document.createElement("div");
+    group.className = "form-group";
+
+    const label = document.createElement("label");
+    label.innerHTML = `Bonus #${index + 1}. ${q.label} ${q.required ? "<span>*</span>" : ""}`;
+    group.appendChild(label);
+
+    let inputEl;
+
+    if (q.type === "textarea") {
+      inputEl = document.createElement("textarea");
+      inputEl.rows = 3;
+      inputEl.placeholder = q.placeholder || "";
+    } else if (q.type === "select") {
+      inputEl = document.createElement("select");
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.disabled = true;
+      defaultOpt.selected = true;
+      defaultOpt.textContent = selectPlaceholder;
+      inputEl.appendChild(defaultOpt);
+
+      q.options.forEach(optText => {
+        const opt = document.createElement("option");
+        opt.value = optText;
+        opt.textContent = optText;
+        inputEl.appendChild(opt);
+      });
+    } else {
+      inputEl = document.createElement("input");
+      inputEl.type = q.type || "text";
+      inputEl.placeholder = q.placeholder || "";
     }
 
-    const roleData = roleQuestionsData[role];
-    container.classList.remove("hidden");
+    inputEl.name = q.id;
+    if (q.required) inputEl.required = true;
 
-    const titleEl = document.createElement("h3");
-    titleEl.textContent = roleData.title;
-    container.appendChild(titleEl);
-
-    const descEl = document.createElement("p");
-    descEl.className = "sub-desc";
-    descEl.textContent = roleData.description;
-    container.appendChild(descEl);
-
-    roleData.questions.forEach((q, index) => {
-        const group = document.createElement("div");
-        group.className = "form-group";
-
-        const label = document.createElement("label");
-        label.innerHTML = `Bonus Soru ${index + 1}. ${q.label} ${q.required ? "<span>*</span>" : ""}`;
-        group.appendChild(label);
-
-        let inputEl;
-
-        if (q.type === "textarea") {
-            inputEl = document.createElement("textarea");
-            inputEl.rows = 3;
-            inputEl.placeholder = q.placeholder || "";
-        } else if (q.type === "select") {
-            inputEl = document.createElement("select");
-            const defaultOpt = document.createElement("option");
-            defaultOpt.value = "";
-            defaultOpt.disabled = true;
-            defaultOpt.selected = true;
-            defaultOpt.textContent = "Seçiniz...";
-            inputEl.appendChild(defaultOpt);
-
-            q.options.forEach(optText => {
-                const opt = document.createElement("option");
-                opt.value = optText;
-                opt.textContent = optText;
-                inputEl.appendChild(opt);
-            });
-        } else {
-            inputEl = document.createElement("input");
-            inputEl.type = q.type || "text";
-            inputEl.placeholder = q.placeholder || "";
-        }
-
-        inputEl.name = q.id;
-        if (q.required) inputEl.required = true;
-
-        group.appendChild(inputEl);
-        container.appendChild(group);
-    });
+    group.appendChild(inputEl);
+    container.appendChild(group);
+  });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const hud = document.createElement("div");
+  hud.className = "combo-hud";
+  hud.innerHTML = `<span class="combo-label">COMBO</span><span class="combo-count" id="comboValue">0x</span>`;
+  document.body.appendChild(hud);
+
+  const form = document.getElementById("prismForm");
+  const comboValue = document.getElementById("comboValue");
+
+  const updateCombo = () => {
+    const inputs = form.querySelectorAll("input[required], select[required], textarea[required]");
+    let filled = 0;
+    inputs.forEach(el => {
+      if (el.value && el.value.trim() !== "") filled++;
+    });
+    comboValue.textContent = `${filled}x`;
+    hud.classList.remove("bump");
+    void hud.offsetWidth;
+    hud.classList.add("bump");
+  };
+
+  form.addEventListener("input", updateCombo);
+  form.addEventListener("change", updateCombo);
+});
