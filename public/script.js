@@ -382,3 +382,14 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (e) {}
     });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 1050;
+
+    if (isMobileDevice) {
+        const leftLogo = document.querySelector(".corner-left-logo");
+        const rightIcon = document.querySelector(".corner-health-icon");
+        if (leftLogo) leftLogo.style.display = "none";
+        if (rightIcon) rightIcon.style.display = "none";
+    }
+});

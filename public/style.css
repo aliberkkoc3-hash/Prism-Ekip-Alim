@@ -681,49 +681,23 @@ footer {
    MOBİL & TABLET RESPONSIVE DÜZENLEMELERİ
    ========================================= */
 @media (max-width: 1050px) {
-    /* 1. Köşe ikonlarını üst üste binmemesi için formun üstüne yan yana al */
     .corner-left-logo,
-    .corner-health-icon {
-        position: static;
-        display: inline-block;
-        margin: 0 12px 14px 12px;
-    }
-
-    .corner-left-logo img,
-    .corner-health-icon img {
-        width: 72px;
-        height: 72px;
-    }
-
-    /* 2. Balonları mobilde ekranın ortasında üstte göster (ekrandan taşmasın) */
+    .corner-health-icon,
     .beep-bubble,
     .left-bubble {
-        top: 16px;
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-        font-size: 0.95rem;
-        padding: 8px 16px;
-        animation: fnfMobileBubblePop 0.75s ease-out forwards;
-    }
-
-    .beep-bubble::after,
-    .left-bubble::after {
-        display: none;
+        display: none !important;
     }
 }
 
 @media (max-width: 600px) {
     body {
         padding: 16px 10px;
-        text-align: center; /* Üstteki iki ikonu ortalamak için */
     }
 
     .container {
         padding: 20px 14px;
         border-radius: 16px;
         box-shadow: 6px 6px 0px var(--stroke-black);
-        text-align: left;
     }
 
     .lang-switcher {
@@ -786,7 +760,6 @@ footer {
         padding: 14px 10px;
     }
 
-    /* Mobilde Combo HUD daha kompakt olsun */
     .combo-hud {
         bottom: 12px;
         right: 12px;
@@ -800,11 +773,4 @@ footer {
     .combo-count {
         font-size: 1.15rem;
     }
-}
-
-@keyframes fnfMobileBubblePop {
-    0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
-    25%  { opacity: 1; transform: translate(-50%, 0) scale(1.08); }
-    80%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -10px) scale(0.9); }
 }
