@@ -645,19 +645,6 @@ footer {
     animation: langWave 1.4s infinite ease-in-out 0.36s;
 }
 
-/* Müzik Açıkken 136 BPM Ritim Dalgası */
-body.music-active .lang-btn:nth-child(1) {
-    animation: langWave 0.441s infinite ease-in-out 0.00s !important;
-}
-
-body.music-active .lang-btn:nth-child(2) {
-    animation: langWave 0.441s infinite ease-in-out 0.11s !important;
-}
-
-body.music-active .lang-btn:nth-child(3) {
-    animation: langWave 0.441s infinite ease-in-out 0.22s !important;
-}
-
 @keyframes langWave {
 
     0%,
@@ -914,34 +901,51 @@ body.music-active .lang-btn:nth-child(3) {
     }
 }
 
-/* 136 BPM Gerçek Ritim Senkronu (1 Beat = 0.441s) */
+/* Dinamik BPM Ritim Senkronu (Backend bpmController'dan gelir) */
 body.music-active .beat-title {
-    animation: titleBump 0.441s infinite alternate ease-in-out !important;
+    animation: titleBump var(--beat-speed, 0.441s) infinite alternate ease-in-out !important;
 }
 
 body.music-active .corner-health-icon img {
-    animation: fnfCornerBounce 0.441s infinite alternate cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    animation: fnfCornerBounce var(--beat-speed, 0.441s) infinite alternate cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
 }
 
 body.music-active .corner-left-logo img {
-    animation: fnfLeftBounce 0.441s infinite alternate cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    animation: fnfLeftBounce var(--beat-speed, 0.441s) infinite alternate cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+body.music-active .music-btn.playing {
+    animation: musicBtnPulse var(--beat-speed, 0.441s) infinite alternate ease-in-out !important;
 }
 
 body.music-active .arrow-left {
-    animation: noteBounce 0.441s infinite 0.00s !important;
+    animation: noteBounce var(--beat-speed, 0.441s) infinite 0.00s !important;
 }
 
 body.music-active .arrow-down {
-    animation: noteBounce 0.441s infinite 0.11s !important;
+    animation: noteBounce var(--beat-speed, 0.441s) infinite calc(var(--beat-speed, 0.441s) * 0.25) !important;
 }
 
 body.music-active .arrow-up {
-    animation: noteBounce 0.441s infinite 0.22s !important;
+    animation: noteBounce var(--beat-speed, 0.441s) infinite calc(var(--beat-speed, 0.441s) * 0.50) !important;
 }
 
 body.music-active .arrow-right {
-    animation: noteBounce 0.441s infinite 0.33s !important;
+    animation: noteBounce var(--beat-speed, 0.441s) infinite calc(var(--beat-speed, 0.441s) * 0.75) !important;
 }
+
+body.music-active .lang-btn:nth-child(1) {
+    animation: langWave var(--beat-speed, 0.441s) infinite ease-in-out 0.00s !important;
+}
+
+body.music-active .lang-btn:nth-child(2) {
+    animation: langWave var(--beat-speed, 0.441s) infinite ease-in-out calc(var(--beat-speed, 0.441s) * 0.25) !important;
+}
+
+body.music-active .lang-btn:nth-child(3) {
+    animation: langWave var(--beat-speed, 0.441s) infinite ease-in-out calc(var(--beat-speed, 0.441s) * 0.50) !important;
+}
+
 
 /* =========================================
    MOBİL & TABLET RESPONSIVE DÜZENLEMELERİ
@@ -1039,5 +1043,192 @@ body.music-active .arrow-right {
 
     .combo-count {
         font-size: 1.15rem;
+    }
+}
+
+/* =========================================
+   FNF OTOMATİK SEZON TEMALARI (WEEK 2, 4, 5)
+   ========================================= */
+
+/* 1. YILBAŞI / KIŞ TEMASI (WEEK 5: WINTER) */
+body.theme-newyear {
+    --bg-dark: #071324;
+    --card-bg: #0f223d;
+    --input-bg: #081529;
+}
+
+body.theme-newyear .bg-checkerboard {
+    background-image:
+        linear-gradient(45deg, #16345e 25%, transparent 25%),
+        linear-gradient(-45deg, #16345e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #16345e 75%),
+        linear-gradient(-45deg, transparent 75%, #16345e 75%);
+}
+
+/* 2. SPOOKY MONTH / HALLOWEEN TEMASI (WEEK 2) */
+body.theme-halloween {
+    --bg-dark: #140802;
+    --card-bg: #261005;
+    --input-bg: #170902;
+}
+
+body.theme-halloween .bg-checkerboard {
+    background-image:
+        linear-gradient(45deg, #4a1c05 25%, transparent 25%),
+        linear-gradient(-45deg, #4a1c05 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #4a1c05 75%),
+        linear-gradient(-45deg, transparent 75%, #4a1c05 75%);
+}
+
+/* 3. YAZ / SUMMER SPECIAL TEMASI */
+body.theme-summer {
+    --bg-dark: #1f0a24;
+    --card-bg: #331138;
+    --input-bg: #1c0821;
+}
+
+body.theme-summer .bg-checkerboard {
+    background-image:
+        linear-gradient(45deg, #591c4d 25%, transparent 25%),
+        linear-gradient(-45deg, #591c4d 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #591c4d 75%),
+        linear-gradient(-45deg, transparent 75%, #591c4d 75%);
+}
+
+/* Havada Süzülen Sezon Parçacıkları (Kar, Balkabağı, Güneş) */
+.season-particle {
+    position: fixed;
+    top: -25px;
+    user-select: none;
+    pointer-events: none;
+    z-index: 50;
+    animation: seasonFall linear forwards;
+}
+
+@keyframes seasonFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0.15;
+    }
+}
+
+/* Zarif ve Kompakt FNF Health Bar */
+.fnf-healthbar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 460px; /* Tam genişlik yerine orta hizada kompakt durur */
+    margin: 0 auto 24px auto;
+    padding: 0 4px;
+}
+
+.fnf-healthbar-track {
+    flex: 1;
+    height: 10px; /* Çok daha ince ve kibar */
+    background-color: var(--fnf-right);
+    border: 2.5px solid #000000;
+    border-radius: 999px;
+    box-shadow: 2px 2px 0 #000000;
+    overflow: hidden;
+}
+
+.fnf-healthbar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0ec902, #39ff14);
+    border-right: 2px solid #000000;
+    transition: width 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fnf-healthbar-text {
+    font-family: 'Bungee', cursive;
+    font-size: 0.78rem;
+    color: var(--fnf-gold);
+    text-shadow: 1.5px 1.5px 0 #000000;
+    min-width: 62px;
+    text-align: right;
+}
+
+
+/* =========================================
+   2. GİZLİ KOD EASTER EGG (PRISM / FNF)
+   ========================================= */
+.secret-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #1e1230 0%, #0d0618 100%);
+    border: 4px solid var(--fnf-gold);
+    border-radius: 20px;
+    padding: 25px 38px;
+    text-align: center;
+    z-index: 10000;
+    box-shadow: 0 0 40px rgba(255, 204, 0, 0.8), 8px 8px 0 #000000;
+    pointer-events: none;
+    animation: secretPop 2.2s cubic-bezier(0.175, 0.885, 0.32, 1.35) forwards;
+}
+
+.secret-banner h2 {
+    font-family: 'Bungee', cursive;
+    color: var(--fnf-gold);
+    font-size: 1.8rem;
+    text-shadow: 3px 3px 0 #000000;
+    margin-bottom: 6px;
+}
+
+.secret-banner p {
+    color: #00ffff;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.secret-confetti {
+    position: fixed;
+    top: -15px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #000000;
+    z-index: 9998;
+    pointer-events: none;
+    animation: confettiDrop linear forwards;
+}
+
+@keyframes secretPop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(-8deg);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.08) rotate(2deg);
+    }
+
+    85% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -60%) scale(0.9);
+    }
+}
+
+@keyframes confettiDrop {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
     }
 }

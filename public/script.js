@@ -5,8 +5,8 @@ let roleQuestionsData = {};
 document.addEventListener("DOMContentLoaded", async () => {
   try {
     const [langRes, qRes] = await Promise.all([
-      fetch("lang.json"),
-      fetch("questions.json")
+      fetch("data/lang.json"),
+      fetch("data/questions.json")
     ]);
     if (langRes.ok) langData = await langRes.json();
     if (qRes.ok) roleQuestionsData = await qRes.json();
@@ -281,58 +281,6 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("change", updateCombo);
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-  const cornerIcon = document.querySelector(".corner-health-icon");
-  if (!cornerIcon) return;
-
-  const phrases = ["BEEP BOOP!", "BAP SKEEBOP!", "BEEP!!", "BOOP BEP!", "BEEP SKDO BEEP!"];
-  const fnfColors = ["#0088ff", "#ff1e27"];
-  const noteSymbols = ["♪", "♫", "★", "⚡"];
-  let audioCtx = null;
-
-  cornerIcon.addEventListener("click", () => {
-    const randomColor = fnfColors[Math.floor(Math.random() * fnfColors.length)];
-
-    // 1. Neon FNF Diyalog Balonu
-    const bubble = document.createElement("div");
-    bubble.className = "beep-bubble";
-    bubble.style.setProperty("--bubble-glow", randomColor);
-    bubble.style.borderColor = randomColor;
-    bubble.textContent = "🎤 " + phrases[Math.floor(Math.random() * phrases.length)];
-    document.body.appendChild(bubble);
-    setTimeout(() => bubble.remove(), 750);
-
-    // 2. İkonun etrafından 3 tane renkli nota fırlat
-    for (let i = 0; i < 3; i++) {
-      const note = document.createElement("span");
-      note.className = "floating-note";
-      note.textContent = noteSymbols[Math.floor(Math.random() * noteSymbols.length)];
-      note.style.color = fnfColors[(i + Math.floor(Math.random() * 4)) % 4];
-      note.style.top = (45 + Math.random() * 40) + "px";
-      note.style.right = (45 + Math.random() * 60) + "px";
-      note.style.setProperty("--dx", (-30 - Math.random() * 50) + "px");
-      document.body.appendChild(note);
-      setTimeout(() => note.remove(), 700);
-    }
-
-    // 3. 8-bit FNF vokal notası
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      const notes = [523.25, 587.33, 659.25, 783.99];
-      osc.frequency.setValueAtTime(notes[Math.floor(Math.random() * notes.length)], audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.16);
-    } catch (e) { }
-  });
-});
-
 // Sol üstteki site logosuna tıklayınca "READY?" / "PRISM CREW!" balonu çıkarır
 document.addEventListener("DOMContentLoaded", () => {
   const leftLogo = document.querySelector(".corner-left-logo");
@@ -431,8 +379,278 @@ document.addEventListener("DOMContentLoaded", () => {
         isMusicPlaying = true;
         updateMusicButtonText();
       }).catch(() => {
-        alert("public/bgm.mp3 dosyası bulunamadı!");
+        alert("public/assets/audio/ müzik dosyası bulunamadı!");
       });
     }
   });
+});
+
+// FNF Otomatik Sezon Teması Motoru (Özel Karakter İkonlarıyla)
+document.addEventListener("DOMContentLoaded", () => {
+  const now = new Date();
+  const month = now.getMonth(); // 0 = Ocak ... 11 = Aralık
+  const day = now.getDate();
+  const urlParams = new URLSearchParams(window.location.search);
+  const forcedTheme = urlParams.get("tema"); // ?tema=newyear | halloween | summer | default
+
+  let activeSeason = null;
+
+  if (["newyear", "halloween", "summer"].includes(forcedTheme)) {
+    activeSeason = forcedTheme;
+  } else if (forcedTheme !== "default") {
+    if ((month === 11 && day >= 30) || (month === 0 && day <= 5)) {
+      activeSeason = "newyear";
+    } else if ((month === 9 && day >= 25) || (month === 10 && day <= 2)) {
+      activeSeason = "halloween";
+    } else if ((month === 5 && day >= 15) || month === 6 || month === 7) {
+      activeSeason = "summer";
+    }
+  }
+
+  const cornerImg = document.querySelector(".corner-health-icon img");
+  if (!activeSeason) {
+    if (cornerImg) cornerImg.src = "assets/icons/BFAli.png";
+    loadSeasonAudioConfig("default");
+    return;
+  }
+
+  const seasonConfigs = {
+    newyear: {
+      className: "theme-newyear",
+      iconSrc: "assets/icons/BFAliNY.png",
+      badgeText: "🎄 WEEK 5: NEW YEAR SPECIAL — PRISM CREW ❄️",
+      badgeBg: "linear-gradient(90deg, #d90429, #2b9348)",
+      particles: ["❄", "❅", "✨"],
+      glow: "#00ffff"
+    },
+    halloween: {
+      className: "theme-halloween",
+      iconSrc: "assets/icons/BFAliH.png",
+      badgeText: "🎃 WEEK 2: SPOOKY MONTH — PRISM CREW 👻",
+      badgeBg: "linear-gradient(90deg, #ff6d00, #7b2cbf)",
+      particles: ["🎃", "👻", "🦇"],
+      glow: "#ff6d00"
+    },
+    summer: {
+      className: "theme-summer",
+      iconSrc: "assets/icons/BFAliS.png",
+      badgeText: "☀️ SUMMER FUNKIN' — PRISM CREW 🌴",
+      badgeBg: "linear-gradient(90deg, #ff007f, #ffbe0b)",
+      particles: ["☀️", "🌴", "✨"],
+      glow: "#ffbe0b"
+    }
+  };
+
+  const cfg = seasonConfigs[activeSeason];
+  document.body.classList.add(cfg.className);
+  loadSeasonAudioConfig(activeSeason);
+
+  // Özel Sezon İkonunu Yükle
+  if (cornerImg && cfg.iconSrc) {
+    cornerImg.src = cfg.iconSrc;
+  }
+
+  const badge = document.querySelector(".week-badge");
+  if (badge) {
+    badge.textContent = cfg.badgeText;
+    badge.style.background = cfg.badgeBg;
+  }
+
+  // Sezon parçacıklarını hafifçe yağdır
+  setInterval(() => {
+    if (document.hidden) return;
+    const el = document.createElement("div");
+    el.className = "season-particle";
+    el.textContent = cfg.particles[Math.floor(Math.random() * cfg.particles.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (0.8 + Math.random() * 0.9) + "rem";
+    el.style.textShadow = `0 0 8px ${cfg.glow}`;
+    const duration = 4.5 + Math.random() * 5;
+    el.style.animationDuration = duration + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000);
+  }, 450);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const cornerIcon = document.querySelector(".corner-health-icon");
+  if (!cornerIcon) return;
+
+  const bubbleThemes = {
+    default: {
+      phrases: ["🎤 BEEP BOOP!", "🎤 BAP SKEEBOP!", "🎤 BEEP!!", "🎤 BOOP BEP!"],
+      colors: ["#0088ff", "#ff1e27"],
+      symbols: ["♪", "♫", "★", "⚡"]
+    },
+    newyear: {
+      phrases: ["🎅 HO HO BEEP!", "❄️ WINTER BOOP!", "🎄 MERRY FUNKIN'!", "✨ NEW YEAR BEEP!"],
+      colors: ["#00ffff", "#ff2a2a"],
+      symbols: ["❄", "🎄", "✨", "♪"]
+    },
+    halloween: {
+      phrases: ["🎃 SPOOKY BEEP!", "👻 IT'S SPOOKY MONTH!", "🦇 BOO BOOP!", "😈 SCARY BEEP!"],
+      colors: ["#ff6d00", "#9d4edd"],
+      symbols: ["🎃", "👻", "🦇", "♫"]
+    },
+    summer: {
+      phrases: ["☀️ SUMMER BEEP!", "🌴 BEACH BOOP!", "🔥 FUNKIN' HOT!", "🕶️ COOL BEEP!"],
+      colors: ["#ffbe0b", "#ff007f"],
+      symbols: ["☀️", "🌴", "✨", "♪"]
+    }
+  };
+
+  let audioCtx = null;
+
+  cornerIcon.addEventListener("click", () => {
+    // Aktif temayı body class'ından algıla
+    let currentTheme = "default";
+    if (document.body.classList.contains("theme-newyear")) currentTheme = "newyear";
+    else if (document.body.classList.contains("theme-halloween")) currentTheme = "halloween";
+    else if (document.body.classList.contains("theme-summer")) currentTheme = "summer";
+
+    const themeData = bubbleThemes[currentTheme];
+    const randomColor = themeData.colors[Math.floor(Math.random() * themeData.colors.length)];
+
+    // 1. Temaya Özel Neon Diyalog Balonu
+    const bubble = document.createElement("div");
+    bubble.className = "beep-bubble";
+    bubble.style.setProperty("--bubble-glow", randomColor);
+    bubble.textContent = themeData.phrases[Math.floor(Math.random() * themeData.phrases.length)];
+    document.body.appendChild(bubble);
+    setTimeout(() => bubble.remove(), 750);
+
+    // 2. Temaya Özel Uçuşan Parçacıklar / Notalar
+    for (let i = 0; i < 3; i++) {
+      const note = document.createElement("span");
+      note.className = "floating-note";
+      note.textContent = themeData.symbols[Math.floor(Math.random() * themeData.symbols.length)];
+      note.style.color = themeData.colors[i % themeData.colors.length];
+      note.style.top = (45 + Math.random() * 40) + "px";
+      note.style.right = (45 + Math.random() * 60) + "px";
+      note.style.setProperty("--dx", (-30 - Math.random() * 50) + "px");
+      document.body.appendChild(note);
+      setTimeout(() => note.remove(), 700);
+    }
+
+    // 3. 8-bit FNF vokal notası
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      const notes = [523.25, 587.33, 659.25, 783.99];
+      osc.frequency.setValueAtTime(notes[Math.floor(Math.random() * notes.length)], audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.16);
+    } catch (e) { }
+  });
+});
+
+// Backend bpmController'dan aktif sezonun müziğini ve BPM hızını yükle
+async function loadSeasonAudioConfig(seasonName) {
+    const fallbackConfigs = {
+        default:   { musicSrc: "assets/audio/bgm.mp3",   bpm: 136 },
+        newyear:   { musicSrc: "assets/audio/bgmNY.mp3", bpm: 103 },
+        halloween: { musicSrc: "assets/audio/bgmH.mp3",  bpm: 103 },
+        summer:    { musicSrc: "assets/audio/bgmS.mp3",  bpm: 103 }
+    };
+
+    try {
+        const res = await fetch(`/api/music-config?season=${seasonName || "default"}`);
+        if (!res.ok) throw new Error("Backend kapali");
+        const data = await res.json();
+
+        const bgMusic = document.getElementById("bgMusic");
+        if (bgMusic && data.musicSrc) {
+            bgMusic.src = data.musicSrc;
+            bgMusic.load(); // Tarayıcıya yeni şarkıyı zorla yüklet
+        }
+        if (data.beatDuration) {
+            document.documentElement.style.setProperty("--beat-speed", `${data.beatDuration}s`);
+        }
+    } catch (err) {
+        // Live Server (5500) gibi backendsiz ortamda test ediliyorsa burası devreye girer
+        const fb = fallbackConfigs[seasonName] || fallbackConfigs.default;
+        const bgMusic = document.getElementById("bgMusic");
+        if (bgMusic) {
+            bgMusic.src = fb.musicSrc;
+            bgMusic.load();
+        }
+        document.documentElement.style.setProperty("--beat-speed", `${(60 / fb.bpm).toFixed(4)}s`);
+    }
+}
+
+// =========================================
+// 1. FNF HEALTH BAR (İLERLEME ÇUBUĞU) & 2. GİZLİ KOD (PRISM / FNF)
+// =========================================
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("prismForm");
+    const healthFill = document.getElementById("fnfHealthFill");
+
+    // Health Bar Güncelleme
+    const updateHealthBar = () => {
+        if (!form || !healthFill) return;
+        const requiredInputs = form.querySelectorAll("input[required], select[required], textarea[required]");
+        if (requiredInputs.length === 0) return;
+
+        let filledCount = 0;
+        requiredInputs.forEach(el => {
+            if (el.value && el.value.trim() !== "") filledCount++;
+        });
+
+        const percent = Math.round((filledCount / requiredInputs.length) * 100);
+        const healthText = document.getElementById("fnfHealthText");
+        if (healthText) healthText.textContent = `HP: ${percent}%`;
+        healthFill.style.width = `${percent}%`;
+    };
+
+    if (form) {
+        form.addEventListener("input", updateHealthBar);
+        form.addEventListener("change", updateHealthBar);
+    }
+
+    // Gizli Klavye Kodu (Kullanıcı input'a yazmıyorken "prism" veya "fnf" yazarsa tetiklenir)
+    let keyBuffer = "";
+    const fnfPalette = ["#c24b99", "#00ffff", "#12fa05", "#f9393f", "#ffcc00"];
+
+    document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement.tagName.toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+        keyBuffer += e.key.toLowerCase();
+        if (keyBuffer.length > 10) keyBuffer = keyBuffer.slice(-10);
+
+        if (keyBuffer.endsWith("prism") || keyBuffer.endsWith("fnf")) {
+            keyBuffer = "";
+            triggerSecretEasterEgg();
+        }
+    });
+
+    function triggerSecretEasterEgg() {
+        // 1. Gizli Banner Göster
+        const banner = document.createElement("div");
+        banner.className = "secret-banner";
+        banner.innerHTML = `
+            <h2>🏆 SECRET UNLOCKED!</h2>
+            <p>+1000 FUNKIN' RESPECT — PRISM CREW VIP PASS!</p>
+        `;
+        document.body.appendChild(banner);
+        setTimeout(() => banner.remove(), 2200);
+
+        // 2. 45 Adet FNF Renkli Konfeti Yağdır
+        for (let i = 0; i < 45; i++) {
+            const conf = document.createElement("div");
+            conf.className = "secret-confetti";
+            conf.style.left = Math.random() * 100 + "vw";
+            conf.style.backgroundColor = fnfPalette[Math.floor(Math.random() * fnfPalette.length)];
+            const duration = 1.5 + Math.random() * 1.8;
+            conf.style.animationDuration = duration + "s";
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), duration * 1000);
+        }
+    }
 });

@@ -4,6 +4,8 @@ const nodemailer = require("nodemailer");
 const path = require("path");
 const fs = require("fs");
 
+const { getMusicConfig } = require("./backend/bpmController");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -148,6 +150,12 @@ app.post("/api/basvuru", async (req, res) => {
         console.error("Mail gönderme hatası:", error);
         res.status(500).json({ success: false, message: "Server error while sending email." });
     }
+});
+
+app.get("/api/music-config", (req, res) => {
+    const season = req.query.season || "default";
+    const config = getMusicConfig(season);
+    res.json(config);
 });
 
 app.listen(PORT, () => {

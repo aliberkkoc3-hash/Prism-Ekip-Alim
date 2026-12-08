@@ -5,13 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prism Crew | Ekip Alım Formu</title>
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
-    <link rel="icon" type="image/png" sizes="128x128" href="favicon-128.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="assets/icons/favicon-128.png">
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
+<div class="fnf-healthbar-container">
+        <div class="fnf-healthbar-track">
+            <div class="fnf-healthbar-fill" id="fnfHealthFill"></div>
+        </div>
+        <span class="fnf-healthbar-text" id="fnfHealthText">HP: 0%</span>
+    </div>
 
 <body>
 
@@ -28,14 +35,14 @@
             </div>
         </div>
 
-        <audio id="bgMusic" src="bgm.mp3" loop preload="auto"></audio>
+        <audio id="bgMusic" src="assets/audio/bgm.mp3" loop preload="auto"></audio>
 
         <div class="corner-health-icon" title="Beep Boop!">
-            <img src="BFAli.png" alt="FNF Health Icon">
+            <img src="assets/icons/BFAli.png" alt="FNF Health Icon">
         </div>
 
         <div class="corner-left-logo" title="Prism Crew Studio">
-            <img src="favicon-128.png" alt="Prism Crew Logo">
+            <img src="assets/icons/favicon-128.png" alt="Prism Crew Logo">
         </div>
 
         <header>
