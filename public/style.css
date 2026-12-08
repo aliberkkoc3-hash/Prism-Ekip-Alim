@@ -676,3 +676,135 @@ footer {
     75%  { opacity: 1; transform: scale(1) rotate(2deg) translateX(0); }
     100% { opacity: 0; transform: scale(0.85) rotate(-2deg) translateY(-15px); }
 }
+
+/* =========================================
+   MOBİL & TABLET RESPONSIVE DÜZENLEMELERİ
+   ========================================= */
+@media (max-width: 1050px) {
+    /* 1. Köşe ikonlarını üst üste binmemesi için formun üstüne yan yana al */
+    .corner-left-logo,
+    .corner-health-icon {
+        position: static;
+        display: inline-block;
+        margin: 0 12px 14px 12px;
+    }
+
+    .corner-left-logo img,
+    .corner-health-icon img {
+        width: 72px;
+        height: 72px;
+    }
+
+    /* 2. Balonları mobilde ekranın ortasında üstte göster (ekrandan taşmasın) */
+    .beep-bubble,
+    .left-bubble {
+        top: 16px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        font-size: 0.95rem;
+        padding: 8px 16px;
+        animation: fnfMobileBubblePop 0.75s ease-out forwards;
+    }
+
+    .beep-bubble::after,
+    .left-bubble::after {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px 10px;
+        text-align: center; /* Üstteki iki ikonu ortalamak için */
+    }
+
+    .container {
+        padding: 20px 14px;
+        border-radius: 16px;
+        box-shadow: 6px 6px 0px var(--stroke-black);
+        text-align: left;
+    }
+
+    .lang-switcher {
+        justify-content: center;
+        margin-bottom: 18px;
+    }
+
+    .lang-btn {
+        padding: 6px 11px;
+        font-size: 0.8rem;
+    }
+
+    .fnf-arrows {
+        gap: 8px;
+    }
+
+    .arrow {
+        width: 44px;
+        height: 44px;
+        font-size: 1.3rem;
+    }
+
+    .beat-title {
+        font-size: 1.65rem;
+        letter-spacing: 1px;
+    }
+
+    .week-badge {
+        font-size: 0.75rem;
+        padding: 5px 12px;
+    }
+
+    .form-section {
+        padding: 16px 12px;
+        margin-bottom: 20px;
+        box-shadow: 4px 4px 0px var(--stroke-black);
+    }
+
+    .form-section h2 {
+        font-size: 1.05rem;
+        line-height: 1.35;
+    }
+
+    label {
+        font-size: 0.9rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="url"],
+    select,
+    textarea {
+        padding: 11px 12px;
+        font-size: 0.9rem;
+    }
+
+    .submit-btn {
+        font-size: 0.95rem;
+        padding: 14px 10px;
+    }
+
+    /* Mobilde Combo HUD daha kompakt olsun */
+    .combo-hud {
+        bottom: 12px;
+        right: 12px;
+        padding: 6px 12px;
+    }
+
+    .combo-label {
+        font-size: 0.65rem;
+    }
+
+    .combo-count {
+        font-size: 1.15rem;
+    }
+}
+
+@keyframes fnfMobileBubblePop {
+    0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+    25%  { opacity: 1; transform: translate(-50%, 0) scale(1.08); }
+    80%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -10px) scale(0.9); }
+}
