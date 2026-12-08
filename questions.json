@@ -1,0 +1,138 @@
+{
+  "Topluluk Yöneticisi / Moderatör": {
+    "title": "🛡️ MODERATOR BOSS BATTLE — EK DEĞERLENDİRME",
+    "description": "Bu rolü seçtiğin için aşağıdaki topluluk yönetimi ve kriz senaryolarını da geçmen gerekiyor!",
+    "questions": [
+      {
+        "id": "mod_01_bots",
+        "label": "Daha önce hangi moderasyon botlarını (Dyno, Carl-bot, MEE6, Sapphire vb.) aktif olarak yönettiniz?",
+        "type": "text",
+        "placeholder": "Örn: Carl-bot oto-mod kurulumu, Dyno log sistemleri...",
+        "required": true
+      },
+      {
+        "id": "mod_02_experience",
+        "label": "Daha önce kaç kişilik sunucularda moderatörlük veya yöneticilik yaptınız?",
+        "type": "select",
+        "options": [
+          "Daha önce yetkili olmadım",
+          "100 - 500 üyeli sunucu",
+          "500 - 2.000 üyeli sunucu",
+          "2.000+ üyeli büyük topluluk"
+        ],
+        "required": true
+      },
+      {
+        "id": "mod_03_scenario_raid",
+        "label": "Senaryo 1: Sunucuya aniden spam/raid saldırısı başladı ve üst yetkililer çevrimdışı. İlk 30 saniyede ne yaparsınız?",
+        "type": "textarea",
+        "placeholder": "Adım adım aksiyon planınızı yazın...",
+        "required": true
+      },
+      {
+        "id": "mod_04_scenario_drama",
+        "label": "Senaryo 2: Sunucunun çok aktif ve sevilen bir üyesi, yeni gelen bir üyeye hakaret ediyor. Nasıl bir yol izlersiniz?",
+        "type": "textarea",
+        "placeholder": "Tarafsızlık ve kural uygulama yaklaşımınızı anlatın...",
+        "required": true
+      },
+      {
+        "id": "mod_05_event_idea",
+        "label": "Topluluğu aktif tutmak için düzenleyebileceğiniz yaratıcı bir etkinlik fikri paylaşın.",
+        "type": "textarea",
+        "placeholder": "Örn: FNF Turnuvası, çekiliş, geliştirici soru-cevap gecesi...",
+        "required": true
+      }
+    ]
+  },
+  "FNF Mini Modder": {
+    "title": "🎤 FNF MINI MODDER — HIZ & PROTOTİP TESTİ",
+    "description": "Kısa sürede eğlenceli ve akıcı mini modlar çıkarabilmek için teknik bilgini ölçelim!",
+    "questions": [
+      {
+        "id": "minimod_01_engine",
+        "label": "Hangi FNF motorlarına (Psych Engine, Codename Engine, V-Slice, Kade vb.) hakimsiniz?",
+        "type": "text",
+        "placeholder": "Örn: Psych Engine 0.7.3 Lua & HScript...",
+        "required": true
+      },
+      {
+        "id": "minimod_02_skills",
+        "label": "Bir mini modda tek başınıza hangi kısımları halledebilirsiniz? (Kod, Chart, Portlama, UI vb.)",
+        "type": "textarea",
+        "placeholder": "Örn: Stage ekleme, karakter JSON ayarları, basit event kodlama ve chart...",
+        "required": true
+      },
+      {
+        "id": "minimod_03_speed",
+        "label": "1 şarkılık temel bir mini modu (assetler hazırsa) ortalama kaç günde oynanabilir hale getirirsiniz?",
+        "type": "select",
+        "options": [
+          "1 - 2 Gün",
+          "3 - 5 Gün",
+          "1 Hafta",
+          "1 Haftadan Fazla"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "FNF Mod Türkçe Yama": {
+    "title": "🇹🇷 FNF MOD TÜRKÇE YAMA — ÇEVİRİ & YERELLEŞTİRME TESTİ",
+    "description": "Modların hikayesini ve esprilerini Türk oyunculara en doğal şekilde aktarmak için birkaç soru!",
+    "questions": [
+      {
+        "id": "tr_01_english",
+        "label": "İngilizce okuma/anlama ve argo/mizah (slang) çevirisi seviyeniz nedir?",
+        "type": "select",
+        "options": [
+          "Orta Seviye (Sözlük/Çeviri desteğiyle)",
+          "İyi Seviye (Diyalogları rahatça çevirebilirim)",
+          "Çok İyi / Akıcı (Kültürel uyarlama ve espri çevirisi yapabilirim)"
+        ],
+        "required": true
+      },
+      {
+        "id": "tr_02_tech",
+        "label": "FNF mod dosyalarında diyalog (.json / .txt), altyazı (Lua) veya görsel üzerindeki yazıları (Photoshop/Animate) düzenleyebilir misiniz?",
+        "type": "textarea",
+        "placeholder": "Hangi dosya türlerini veya görselleri Türkçeleştirebildiğinizi yazın...",
+        "required": true
+      },
+      {
+        "id": "tr_03_sample",
+        "label": "Örnek Çeviri: 'Yo, beep boop! You think you can out-rap me on my own turf? Bring it on, little man!' cümlesini FNF atmosferine uygun Türkçeleştirin:",
+        "type": "textarea",
+        "placeholder": "Çevirinizi buraya yazın...",
+        "required": true
+      }
+    ]
+  },
+  "FNF Charter": {
+    "title": "⬅⬇⬆➡ FNF CHARTER — RİTİM & SYNC DEĞERLENDİRMESİ",
+    "description": "Oyunculara 'SICK!!' hissi veren akıcı ve adil chartlar hazırlamak için detayları paylaş!",
+    "questions": [
+      {
+        "id": "chart_01_style",
+        "label": "Hangi tarz şarkılarda chart yapmayı daha çok seviyorsunuz?",
+        "type": "text",
+        "placeholder": "Örn: Hızlı/Spammy (Dave & Bambi tarzı), Teknik/Stream, Hikaye/Chill, Modchartlı...",
+        "required": true
+      },
+      {
+        "id": "chart_02_tools",
+        "label": "Chart yaparken hangi editörleri kullanıyorsunuz? (Psych Chart Editor, ArrowVortex, Moon4K vb.)",
+        "type": "text",
+        "placeholder": "Örn: ArrowVortex + Psych Engine Chart Editor...",
+        "required": true
+      },
+      {
+        "id": "chart_03_quality",
+        "label": "İyi bir chart ile kötü/haksız (overcharted) bir chart arasındaki en önemli fark sizce nedir?",
+        "type": "textarea",
+        "placeholder": "BPM uyumu, el yormayan patternler, vokal takibi vb. düşüncelerinizi yazın...",
+        "required": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prism Crew | FNF Studio Ekip Alım Formu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-checkerboard"></div>
+
+<div class="container">
+    <header>
+        <div class="fnf-arrows" aria-hidden="true">
+            <span class="arrow arrow-left">⬅</span>
+            <span class="arrow arrow-down">⬇</span>
+            <span class="arrow arrow-up">⬆</span>
+            <span class="arrow arrow-right">➡</span>
+        </div>
+
+        <h1 class="beat-title">PRISM CREW</h1>
+        <div class="week-badge">WEEK 1: EKİP ALIM & YETENEK BAŞVURUSU</div>
+        <p>Sahneye çıkmaya hazır mısın? Tüm soruları ritmi kaçırmadan, eksiksiz ve dürüstçe yanıtla!</p>
+    </header>
+
+    <form id="prismForm">
+        <!-- BÖLÜM 1 -->
+        <section class="form-section section-left">
+            <h2><span class="note-tag purple">⬅</span> 1. Kişisel ve İletişim Bilgileri</h2>
+            
+            <div class="form-group">
+                <label>1. Adınız ve Soyadınız (veya Takma Adınız) <span>*</span></label>
+                <input type="text" name="01_Ad_Soyad" required placeholder="Örn: Boyfriend / Kael">
+            </div>
+
+            <div class="form-group">
+                <label>2. Yaşınız <span>*</span></label>
+                <input type="number" name="02_Yas" min="13" max="99" required placeholder="Örn: 19">
+            </div>
+
+            <div class="form-group">
+                <label>3. Discord Kullanıcı Adınız <span>*</span></label>
+                <input type="text" name="03_Discord" required placeholder="Örn: prismfunkin">
+            </div>
+
+            <div class="form-group">
+                <label>4. E-posta Adresiniz <span>*</span></label>
+                <input type="email" name="04_Email" required placeholder="ornek@mail.com">
+            </div>
+
+            <div class="form-group">
+                <label>5. Yaşadığınız Şehir ve Ülke <span>*</span></label>
+                <input type="text" name="05_Konum" required placeholder="Örn: İstanbul, Türkiye">
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2 -->
+        <section class="form-section section-down">
+            <h2><span class="note-tag cyan">⬇</span> 2. Pozisyon ve Yetenekler</h2>
+
+            <div class="form-group">
+                <label>6. Başvurmak İstediğiniz Departman / Rol <span>*</span></label>
+                <select name="06_Departman" id="departmentSelect" required>
+                    <option value="" disabled selected>Bir rol seçin... (Select Difficulty)</option>
+                    <optgroup label="🎤 FNF Özel Departmanları (Friday Night Funkin')">
+                        <option value="FNF Mini Modder">FNF Mini Modder (Hızlı / Kısa Mod Geliştirici)</option>
+                        <option value="FNF Mod Türkçe Yama">FNF Mod Türkçe Yama & Yerelleştirme Ekibi</option>
+                        <option value="FNF Charter">FNF Charter (Chart Maker & Note Designer)</option>
+                        <option value="FNF Psych / V-Slice Coder">FNF Psych Engine / V-Slice Coder (Lua / Haxe)</option>
+                        <option value="FNF Modchart & Shader Geliştirici">FNF Modchart & Shader Geliştirici (NotITG / Lua)</option>
+                        <option value="FNF Composer & Müzisyen">FNF Composer & Müzisyen (Instrumental / Vocals)</option>
+                        <option value="FNF Chromatic & Voice Designer">FNF Chromatic Scale & Ses Tasarımcısı</option>
+                        <option value="FNF Sprite & Karakter Animatörü">FNF Sprite & Karakter Animatörü (XML / Atlas)</option>
+                        <option value="FNF Background & UI/Icon Sanatçısı">FNF Background, Health Icon & UI Sanatçısı</option>
+                        <option value="FNF Cutscene & Trailer Editörü">FNF Cutscene & Trailer Editörü</option>
+                        <option value="FNF Playtester & Kalite Kontrol">FNF Playtester & Bug/Sync Kontrolcüsü</option>
+                    </optgroup>
+                    <optgroup label="💻 Genel Yazılım & Geliştirme (Coders)">
+                        <option value="Oyun Geliştirici (Unity / Unreal)">Oyun Geliştirici (Unity / Unreal Engine)</option>
+                        <option value="Roblox Geliştirici (Lua / Studio)">Roblox Geliştirici (Lua / Studio)</option>
+                        <option value="Web Geliştirici (Frontend / Backend)">Web Geliştirici (Frontend / Backend)</option>
+                        <option value="Bot & Sistem Geliştirici">Bot & Sistem Geliştirici (Discord.js / Python)</option>
+                    </optgroup>
+                    <optgroup label="🎨 Genel Sanat, Tasarım & Medya">
+                        <option value="2D Tasarımcı / Grafik / UI-UX">2D Tasarımcı / Grafik / UI-UX</option>
+                        <option value="3D Sanatçı / Modelleme">3D Sanatçı / Modelleme & Animasyon</option>
+                        <option value="Video Editör / İçerik Üreticisi">Video Editör / İçerik Üreticisi</option>
+                    </optgroup>
+                    <optgroup label="🛡️ Tasarım & Topluluk Yönetimi">
+                        <option value="Senarist / Oyun Tasarımcısı">Senarist / Oyun Tasarımcısı (Lore & Game Design)</option>
+                        <option value="Proje Yöneticisi / Yapımcı">Proje Yöneticisi / Director</option>
+                        <option value="Sosyal Medya & Pazarlama">Sosyal Medya & Pazarlama Uzmanı</option>
+                        <option value="Topluluk Yöneticisi / Moderatör">Topluluk Yöneticisi / Moderatör</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- DİNAMİK EK FORM BURAYA GELECEK -->
+            <div id="dynamicRoleContainer" class="dynamic-box hidden"></div>
+
+            <div class="form-group">
+                <label>7. Bu alandaki deneyim süreniz nedir? <span>*</span></label>
+                <select name="07_Deneyim" required>
+                    <option value="" disabled selected>Seçiniz...</option>
+                    <option value="6 Aydan Az">6 Aydan Az (Easy)</option>
+                    <option value="6 Ay - 1 Yıl">6 Ay - 1 Yıl (Normal)</option>
+                    <option value="1 - 3 Yıl">1 - 3 Yıl (Hard)</option>
+                    <option value="3 Yıldan Fazla">3 Yıldan Fazla (Erect / Nightmare)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>8. Aktif olarak kullandığınız programlar, diller veya araçlar nelerdir? <span>*</span></label>
+                <input type="text" name="08_Araclar" required placeholder="Örn: Adobe Animate, FL Studio, Psych Engine, HaxeFlixel...">
+            </div>
+
+            <div class="form-group">
+                <label>9. Portfolyo, GitHub, GameBanana veya önceki çalışmalarınızın linki <span>*</span></label>
+                <input type="url" name="09_Portfolyo" required placeholder="https://...">
+            </div>
+
+            <div class="form-group">
+                <label>10. Şimdiye kadar yaptığınız en gurur duyduğunuz projeyi kısaca anlatın <span>*</span></label>
+                <textarea name="10_En_Iyi_Proje" rows="3" required></textarea>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3 -->
+        <section class="form-section section-up">
+            <h2><span class="note-tag green">⬆</span> 3. Çalışma Düzeni ve Takım Uyumu</h2>
+
+            <div class="form-group">
+                <label>11. Daha önce bir stüdyoda veya ekip projesinde yer aldınız mı? <span>*</span></label>
+                <textarea name="11_Ekip_Deneyimi" rows="2" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>12. Haftada ortalama kaç saat stüdyo projelerine vakit ayırabilirsiniz? <span>*</span></label>
+                <input type="text" name="12_Haftalik_Saat" required placeholder="Örn: Haftada 10-15 saat">
+            </div>
+
+            <div class="form-group">
+                <label>13. Genellikle günün hangi saatlerinde aktif oluyorsunuz? <span>*</span></label>
+                <input type="text" name="13_Aktif_Saatler" required placeholder="Örn: Hafta içi 18:00 - 23:00">
+            </div>
+
+            <div class="form-group">
+                <label>14. Sesli toplantılara (Discord vb.) katılabilir misiniz ve mikrofonunuz var mı? <span>*</span></label>
+                <select name="14_Mikrofon_Durumu" required>
+                    <option value="" disabled selected>Seçiniz...</option>
+                    <option value="Evet, mikrofonum var ve katılabilirim">Evet, mikrofonum var ve katılabilirim (Beep Boop!)</option>
+                    <option value="Mikrofonum yok ama dinleyici olarak katılabilirim">Mikrofonum yok ama dinleyici olarak katılabilirim</option>
+                    <option value="Sadece yazılı iletişim kurabilirim">Sadece yazılı iletişim kurabilirim</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>15. Teslim tarihlerine (Deadline) uyma konusunda kendinizi nasıl değerlendirirsiniz? <span>*</span></label>
+                <textarea name="15_Deadline" rows="2" required></textarea>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4 -->
+        <section class="form-section section-right">
+            <h2><span class="note-tag red">➡</span> 4. Vizyon ve Senaryo Soruları</h2>
+
+            <div class="form-group">
+                <label>16. Neden özellikle Prism Crew Stüdyo ekibine katılmak istiyorsunuz? <span>*</span></label>
+                <textarea name="16_Neden_Prism" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>17. Ekip içinde bir arkadaşınızla fikir ayrılığına düşerseniz nasıl çözersiniz? <span>*</span></label>
+                <textarea name="17_Fikir_Ayriligi" rows="2" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>18. Yaptığınız bir işe sert bir eleştiri geldiğinde tepkiniz ne olur? <span>*</span></label>
+                <textarea name="18_Elestiri_Tepkisi" rows="2" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>19. Gelir paylaşımı (Rev-Share) veya gönüllü başlangıç projeleri hakkındaki düşünceniz nedir? <span>*</span></label>
+                <textarea name="19_RevShare" rows="2" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>20. Eklemek istediğiniz son bir not veya bize sormak istediğiniz bir şey var mı?</label>
+                <textarea name="20_Son_Not" rows="2"></textarea>
+            </div>
+        </section>
+
+        <button type="submit" id="submitBtn" class="submit-btn">PRESS ENTER — BAŞVURUYU GÖNDER!</button>
+    </form>
+
+    <footer>
+        Prism Crew © 2026 — Funkin' Powered Studio
+    </footer>
+</div>
+
+<div id="sickOverlay" class="sick-overlay hidden">
+    <div class="sick-popup">
+        <div id="ratingTitle" class="sick-text">SICK!!</div>
+        <p id="ratingMessage">Başvurun ritmi hiç kaçırmadan e-posta kutumuza ulaştı!</p>
+        <button type="button" id="closeSickBtn" class="submit-btn">TAMAM (CONTINUE)</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
