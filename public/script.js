@@ -278,3 +278,107 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("input", updateCombo);
   form.addEventListener("change", updateCombo);
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    const cornerIcon = document.querySelector(".corner-health-icon");
+    if (!cornerIcon) return;
+
+    const phrases = ["BEEP BOOP!", "BAP SKEEBOP!", "BEEP!!", "BOOP BEP!", "BEEP SKDO BEEP!"];
+    const fnfColors = ["#0088ff", "#ff1e27"];
+    const noteSymbols = ["♪", "♫", "★", "⚡"];
+    let audioCtx = null;
+
+    cornerIcon.addEventListener("click", () => {
+        const randomColor = fnfColors[Math.floor(Math.random() * fnfColors.length)];
+
+        // 1. Neon FNF Diyalog Balonu
+        const bubble = document.createElement("div");
+        bubble.className = "beep-bubble";
+        bubble.style.setProperty("--bubble-glow", randomColor);
+        bubble.style.borderColor = randomColor;
+        bubble.textContent = "🎤 " + phrases[Math.floor(Math.random() * phrases.length)];
+        document.body.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 750);
+
+        // 2. İkonun etrafından 3 tane renkli nota fırlat
+        for (let i = 0; i < 3; i++) {
+            const note = document.createElement("span");
+            note.className = "floating-note";
+            note.textContent = noteSymbols[Math.floor(Math.random() * noteSymbols.length)];
+            note.style.color = fnfColors[(i + Math.floor(Math.random() * 4)) % 4];
+            note.style.top = (45 + Math.random() * 40) + "px";
+            note.style.right = (45 + Math.random() * 60) + "px";
+            note.style.setProperty("--dx", (-30 - Math.random() * 50) + "px");
+            document.body.appendChild(note);
+            setTimeout(() => note.remove(), 700);
+        }
+
+        // 3. 8-bit FNF vokal notası
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            const notes = [523.25, 587.33, 659.25, 783.99];
+            osc.frequency.setValueAtTime(notes[Math.floor(Math.random() * notes.length)], audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.16);
+        } catch (e) {}
+    });
+});
+
+// Sol üstteki site logosuna tıklayınca "READY?" / "PRISM CREW!" balonu çıkarır
+document.addEventListener("DOMContentLoaded", () => {
+    const leftLogo = document.querySelector(".corner-left-logo");
+    if (!leftLogo) return;
+
+    const leftPhrases = ["PRISM CREW!", "READY?", "3, 2, 1, GO!", "LET'S FUNK!"];
+    const leftColors = ["#c24b99", "#00ffff"]; // Mor ve Turkuaz
+    const sparkSymbols = ["⚡", "★", "✦", "♪"];
+    let leftAudioCtx = null;
+
+    leftLogo.addEventListener("click", () => {
+        const randomColor = leftColors[Math.floor(Math.random() * leftColors.length)];
+
+        // 1. Sol Balon
+        const bubble = document.createElement("div");
+        bubble.className = "left-bubble";
+        bubble.style.setProperty("--bubble-glow", randomColor);
+        bubble.textContent = leftPhrases[Math.floor(Math.random() * leftPhrases.length)];
+        document.body.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 750);
+
+        // 2. Etrafa saçılan neon parıltılar
+        for (let i = 0; i < 3; i++) {
+            const spark = document.createElement("span");
+            spark.className = "floating-note";
+            spark.textContent = sparkSymbols[Math.floor(Math.random() * sparkSymbols.length)];
+            spark.style.color = leftColors[i % 2];
+            spark.style.top = (45 + Math.random() * 40) + "px";
+            spark.style.left = (45 + Math.random() * 60) + "px";
+            spark.style.setProperty("--dx", (30 + Math.random() * 50) + "px");
+            document.body.appendChild(spark);
+            setTimeout(() => spark.remove(), 700);
+        }
+
+        // 3. FNF Countdown tarzı synth sesi
+        try {
+            if (!leftAudioCtx) leftAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = leftAudioCtx.createOscillator();
+            const gain = leftAudioCtx.createGain();
+            osc.type = "sine";
+            const tones = [440, 554.37, 659.25, 880];
+            osc.frequency.setValueAtTime(tones[Math.floor(Math.random() * tones.length)], leftAudioCtx.currentTime);
+            gain.gain.setValueAtTime(0.12, leftAudioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, leftAudioCtx.currentTime + 0.18);
+            osc.connect(gain);
+            gain.connect(leftAudioCtx.destination);
+            osc.start();
+            osc.stop(leftAudioCtx.currentTime + 0.18);
+        } catch (e) {}
+    });
+});

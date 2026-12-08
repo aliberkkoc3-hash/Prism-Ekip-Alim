@@ -1,221 +1,289 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prism Crew | Ekip Alım Formu</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon-128.png">
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="bg-checkerboard"></div>
+    <div class="bg-checkerboard"></div>
 
-<div class="container">
-    <!-- DİL SEÇİCİ BAR -->
-    <div class="lang-switcher">
-        <button type="button" class="lang-btn active" data-lang="tr">🇹🇷 TR</button>
-        <button type="button" class="lang-btn" data-lang="en">🇺🇸 EN</button>
-        <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
-    </div>
+    <div class="container">
+        <div class="top-bar">
 
-    <header>
-        <div class="fnf-arrows" aria-hidden="true">
-            <span class="arrow arrow-left">⬅</span>
-            <span class="arrow arrow-down">⬇</span>
-            <span class="arrow arrow-up">⬆</span>
-            <span class="arrow arrow-right">➡</span>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn active" data-lang="tr">🇹🇷 TR</button>
+                <button type="button" class="lang-btn" data-lang="en">🇺🇸 EN</button>
+                <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
+            </div>
         </div>
 
-        <h1 class="beat-title">PRISM CREW</h1>
-        <div class="week-badge" data-i18n="badge">WEEK 1: EKİP ALIM & YETENEK BAŞVURUSU</div>
-        <p data-i18n="subtitle">Sahneye çıkmaya hazır mısın? Tüm soruları ritmi kaçırmadan, eksiksiz ve dürüstçe yanıtla!</p>
-    </header>
+        <div class="corner-health-icon" title="Beep Boop!">
+            <img src="BFAli.png" alt="FNF Health Icon">
+        </div>
 
-    <form id="prismForm">
-        <input type="hidden" name="selected_language" id="selectedLanguageInput" value="tr">
+        <div class="corner-left-logo" title="Prism Crew Studio">
+            <img src="favicon-128.png" alt="Prism Crew Logo">
+        </div>
 
-        <!-- BÖLÜM 1 -->
-        <section class="form-section section-left">
-            <h2><span class="note-tag purple">⬅</span> <span data-i18n="sec1_title">1. Kişisel ve İletişim Bilgileri</span></h2>
-            
-            <div class="form-group">
-                <label><span data-i18n="q1_label">1. Adınız ve Soyadınız (veya Takma Adınız)</span> <span>*</span></label>
-                <input type="text" name="01_Ad_Soyad" required data-i18n-ph="q1_ph" placeholder="Örn: Boyfriend / Kael">
+        <header>
+            <div class="fnf-arrows" aria-hidden="true">
+                <span class="arrow arrow-left">⬅</span>
+                <span class="arrow arrow-down">⬇</span>
+                <span class="arrow arrow-up">⬆</span>
+                <span class="arrow arrow-right">➡</span>
             </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q2_label">2. Yaşınız</span> <span>*</span></label>
-                <input type="number" name="02_Yas" min="13" max="99" required data-i18n-ph="q2_ph" placeholder="Örn: 19">
-            </div>
+            <h1 class="beat-title">PRISM CREW</h1>
+            <div class="week-badge" data-i18n="badge">WEEK 1: EKİP ALIM & YETENEK BAŞVURUSU</div>
+            <p data-i18n="subtitle">Sahneye çıkmaya hazır mısın? Tüm soruları ritmi kaçırmadan, eksiksiz ve dürüstçe
+                yanıtla!</p>
+        </header>
 
-            <div class="form-group">
-                <label><span data-i18n="q3_label">3. Discord Kullanıcı Adınız</span> <span>*</span></label>
-                <input type="text" name="03_Discord" required data-i18n-ph="q3_ph" placeholder="Örn: prismfunkin">
-            </div>
+        <form id="prismForm">
+            <input type="hidden" name="selected_language" id="selectedLanguageInput" value="tr">
 
-            <div class="form-group">
-                <label><span data-i18n="q4_label">4. E-posta Adresiniz</span> <span>*</span></label>
-                <input type="email" name="04_Email" required data-i18n-ph="q4_ph" placeholder="ornek@mail.com">
-            </div>
+            <!-- BÖLÜM 1 -->
+            <section class="form-section section-left">
+                <h2><span class="note-tag purple">⬅</span> <span data-i18n="sec1_title">1. Kişisel ve İletişim
+                        Bilgileri</span></h2>
 
-            <div class="form-group">
-                <label><span data-i18n="q5_label">5. Yaşadığınız Şehir ve Ülke</span> <span>*</span></label>
-                <input type="text" name="05_Konum" required data-i18n-ph="q5_ph" placeholder="Örn: İstanbul, Türkiye">
-            </div>
-        </section>
+                <div class="form-group">
+                    <label><span data-i18n="q1_label">1. Adınız ve Soyadınız (veya Takma Adınız)</span>
+                        <span>*</span></label>
+                    <input type="text" name="01_Ad_Soyad" required data-i18n-ph="q1_ph"
+                        placeholder="Örn: Boyfriend / Kael">
+                </div>
 
-        <!-- BÖLÜM 2 -->
-        <section class="form-section section-down">
-            <h2><span class="note-tag cyan">⬇</span> <span data-i18n="sec2_title">2. Pozisyon ve Yetenekler</span></h2>
+                <div class="form-group">
+                    <label><span data-i18n="q2_label">2. Yaşınız</span> <span>*</span></label>
+                    <input type="number" name="02_Yas" min="13" max="99" required data-i18n-ph="q2_ph"
+                        placeholder="Örn: 19">
+                </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q6_label">6. Başvurmak İstediğiniz Departman / Rol</span> <span>*</span></label>
-                <select name="06_Departman" id="departmentSelect" required>
-                    <option value="" disabled selected data-i18n="q6_default">Bir rol seçin... (Select Difficulty)</option>
-                    
-                    <optgroup label="🎤 FNF Özel Departmanları (Modding Crew)" data-i18n-label="opt_fnf">
-                        <option value="FNF Mini Modder" data-i18n="role_minimod">FNF Mini Modder (Hızlı / Kısa Mod Geliştirici)</option>
-                        <option value="FNF Mod Çevirmeni" data-i18n="role_tr">FNF Mod Çevirmeni & Yerelleştirme (Localization)</option>
-                        <option value="FNF Charter" data-i18n="role_charter">FNF Charter (Chart & Note Tasarımcısı)</option>
-                        <option value="FNF Psych / Codename Engine Coder" data-i18n="role_coder">FNF Psych / Codename Engine Coder (Lua / Haxe)</option>
-                        <option value="FNF Modchart & Shader Geliştirici" data-i18n="role_shader">FNF Modchart & Shader Geliştirici</option>
-                        <option value="FNF Sprite & Karakter Animatörü" data-i18n="role_sprite">FNF Sprite & Karakter Animatörü (XML / Animate)</option>
-                        <option value="FNF Background & UI Sanatçısı" data-i18n="role_bg">FNF Background, Stage & Icon Sanatçısı</option>
-                        <option value="FNF Composer (Müzik Yapımcısı)" data-i18n="role_composer">FNF Composer (OST & Inst/Vocal Yapımcısı)</option>
-                        <option value="FNF Chromatic Scale & SFX" data-i18n="role_sfx">FNF Chromatic Scale & Ses Tasarımcısı</option>
-                        <option value="FNF Cutscene & Trailer Editörü" data-i18n="role_trailer">FNF Cutscene & Trailer Editörü</option>
-                        <option value="FNF Playtester (Botplay / Hard Tester)" data-i18n="role_tester">FNF Playtester (Hata & Zorluk Testçisi)</option>
-                    </optgroup>
+                <div class="form-group">
+                    <label><span data-i18n="q3_label">3. Discord Kullanıcı Adınız</span> <span>*</span></label>
+                    <input type="text" name="03_Discord" required data-i18n-ph="q3_ph" placeholder="Örn: prismfunkin">
+                </div>
 
-                    <optgroup label="💻 Genel Yazılım & Geliştirme" data-i18n-label="opt_dev">
-                        <option value="Oyun Geliştirici (Unity / Unreal)" data-i18n="role_gamedev">Oyun Geliştirici (Unity / Unreal Engine)</option>
-                        <option value="Roblox Geliştirici (Lua / Studio)" data-i18n="role_roblox">Roblox Geliştirici (Lua / Studio)</option>
-                        <option value="Web Geliştirici (Frontend / Backend)" data-i18n="role_web">Web Geliştirici (Frontend / Backend)</option>
-                        <option value="Bot & Sistem Geliştirici" data-i18n="role_bot">Bot & Sistem Geliştirici (Discord.js / Python)</option>
-                    </optgroup>
+                <div class="form-group">
+                    <label><span data-i18n="q4_label">4. E-posta Adresiniz</span> <span>*</span></label>
+                    <input type="email" name="04_Email" required data-i18n-ph="q4_ph" placeholder="ornek@mail.com">
+                </div>
 
-                    <optgroup label="🎨 Genel Sanat & Yönetim" data-i18n-label="opt_art">
-                        <option value="3D Sanatçı / Modelleme" data-i18n="role_3d">3D Sanatçı / Modelleme & Animasyon</option>
-                        <option value="2D Tasarımcı / Grafik / UI-UX" data-i18n="role_2d">2D Tasarımcı / Grafik / UI-UX</option>
-                        <option value="Senarist / Oyun Tasarımcısı" data-i18n="role_writer">Senarist / Oyun Tasarımcısı (Lore & Game Design)</option>
-                        <option value="Proje Yöneticisi / Yapımcı" data-i18n="role_director">Proje Yöneticisi / Director</option>
-                        <option value="Topluluk Yöneticisi / Moderatör" data-i18n="role_mod">Topluluk Yöneticisi / Moderatör</option>
-                    </optgroup>
-                </select>
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q5_label">5. Yaşadığınız Şehir ve Ülke</span> <span>*</span></label>
+                    <input type="text" name="05_Konum" required data-i18n-ph="q5_ph"
+                        placeholder="Örn: İstanbul, Türkiye">
+                </div>
+            </section>
 
-            <div id="dynamicRoleContainer" class="dynamic-box hidden"></div>
+            <!-- BÖLÜM 2 -->
+            <section class="form-section section-down">
+                <h2><span class="note-tag cyan">⬇</span> <span data-i18n="sec2_title">2. Pozisyon ve Yetenekler</span>
+                </h2>
 
-            <div class="form-group">
-                <label><span data-i18n="q7_label">7. Bu alandaki deneyim süreniz nedir?</span> <span>*</span></label>
-                <select name="07_Deneyim" required>
-                    <option value="" disabled selected data-i18n="select_default">Seçiniz...</option>
-                    <option value="6 Aydan Az" data-i18n="exp_1">6 Aydan Az (Easy)</option>
-                    <option value="6 Ay - 1 Yıl" data-i18n="exp_2">6 Ay - 1 Yıl (Normal)</option>
-                    <option value="1 - 3 Yıl" data-i18n="exp_3">1 - 3 Yıl (Hard)</option>
-                    <option value="3 Yıldan Fazla" data-i18n="exp_4">3 Yıldan Fazla (Erect / Nightmare)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label><span data-i18n="q8_label">8. Aktif olarak kullandığınız programlar, diller veya araçlar nelerdir?</span> <span>*</span></label>
-                <input type="text" name="08_Araclar" required data-i18n-ph="q8_ph" placeholder="Örn: Psych Engine, Adobe Animate, FL Studio, Lua...">
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q6_label">6. Başvurmak İstediğiniz Departman / Rol</span>
+                        <span>*</span></label>
+                    <select name="06_Departman" id="departmentSelect" required>
+                        <option value="" disabled selected data-i18n="q6_default">Bir rol seçin... (Select Difficulty)
+                        </option>
 
-            <div class="form-group">
-                <label><span data-i18n="q9_label">9. Portfolyo, GitHub, GameBanana veya önceki çalışmalarınızın linki</span> <span>*</span></label>
-                <input type="url" name="09_Portfolyo" required placeholder="https://...">
-            </div>
+                        <optgroup label="🎤 FNF Özel Departmanları (Modding Crew)" data-i18n-label="opt_fnf">
+                            <option value="FNF Mini Modder" data-i18n="role_minimod">FNF Mini Modder (Hızlı / Kısa Mod
+                                Geliştirici)</option>
+                            <option value="FNF Mod Çevirmeni" data-i18n="role_tr">FNF Mod Çevirmeni & Yerelleştirme
+                                (Localization)</option>
+                            <option value="FNF Charter" data-i18n="role_charter">FNF Charter (Chart & Note Tasarımcısı)
+                            </option>
+                            <option value="FNF Psych / Codename Engine Coder" data-i18n="role_coder">FNF Psych /
+                                Codename Engine Coder (Lua / Haxe)</option>
+                            <option value="FNF Modchart & Shader Geliştirici" data-i18n="role_shader">FNF Modchart &
+                                Shader Geliştirici</option>
+                            <option value="FNF Sprite & Karakter Animatörü" data-i18n="role_sprite">FNF Sprite &
+                                Karakter Animatörü (XML / Animate)</option>
+                            <option value="FNF Background & UI Sanatçısı" data-i18n="role_bg">FNF Background, Stage &
+                                Icon Sanatçısı</option>
+                            <option value="FNF Composer (Müzik Yapımcısı)" data-i18n="role_composer">FNF Composer (OST &
+                                Inst/Vocal Yapımcısı)</option>
+                            <option value="FNF Chromatic Scale & SFX" data-i18n="role_sfx">FNF Chromatic Scale & Ses
+                                Tasarımcısı</option>
+                            <option value="FNF Cutscene & Trailer Editörü" data-i18n="role_trailer">FNF Cutscene &
+                                Trailer Editörü</option>
+                            <option value="FNF Playtester (Botplay / Hard Tester)" data-i18n="role_tester">FNF
+                                Playtester (Hata & Zorluk Testçisi)</option>
+                        </optgroup>
 
-            <div class="form-group">
-                <label><span data-i18n="q10_label">10. Şimdiye kadar yaptığınız en gurur duyduğunuz projeyi kısaca anlatın</span> <span>*</span></label>
-                <textarea name="10_En_Iyi_Proje" rows="3" required></textarea>
-            </div>
-        </section>
+                        <optgroup label="💻 Genel Yazılım & Geliştirme" data-i18n-label="opt_dev">
+                            <option value="Oyun Geliştirici (Unity / Unreal)" data-i18n="role_gamedev">Oyun Geliştirici
+                                (Unity / Unreal Engine)</option>
+                            <option value="Roblox Geliştirici (Lua / Studio)" data-i18n="role_roblox">Roblox Geliştirici
+                                (Lua / Studio)</option>
+                            <option value="Web Geliştirici (Frontend / Backend)" data-i18n="role_web">Web Geliştirici
+                                (Frontend / Backend)</option>
+                            <option value="Bot & Sistem Geliştirici" data-i18n="role_bot">Bot & Sistem Geliştirici
+                                (Discord.js / Python)</option>
+                        </optgroup>
 
-        <!-- BÖLÜM 3 -->
-        <section class="form-section section-up">
-            <h2><span class="note-tag green">⬆</span> <span data-i18n="sec3_title">3. Çalışma Düzeni ve Takım Uyumu</span></h2>
+                        <optgroup label="🎨 Genel Sanat & Yönetim" data-i18n-label="opt_art">
+                            <option value="3D Sanatçı / Modelleme" data-i18n="role_3d">3D Sanatçı / Modelleme &
+                                Animasyon</option>
+                            <option value="2D Tasarımcı / Grafik / UI-UX" data-i18n="role_2d">2D Tasarımcı / Grafik /
+                                UI-UX</option>
+                            <option value="Senarist / Oyun Tasarımcısı" data-i18n="role_writer">Senarist / Oyun
+                                Tasarımcısı (Lore & Game Design)</option>
+                            <option value="Proje Yöneticisi / Yapımcı" data-i18n="role_director">Proje Yöneticisi /
+                                Director</option>
+                            <option value="Topluluk Yöneticisi / Moderatör" data-i18n="role_mod">Topluluk Yöneticisi /
+                                Moderatör</option>
+                        </optgroup>
+                    </select>
+                </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q11_label">11. Daha önce bir stüdyoda veya ekip projesinde yer aldınız mı?</span> <span>*</span></label>
-                <textarea name="11_Ekip_Deneyimi" rows="2" required></textarea>
-            </div>
+                <div id="dynamicRoleContainer" class="dynamic-box hidden"></div>
 
-            <div class="form-group">
-                <label><span data-i18n="q12_label">12. Haftada ortalama kaç saat stüdyo projelerine vakit ayırabilirsiniz?</span> <span>*</span></label>
-                <input type="text" name="12_Haftalik_Saat" required data-i18n-ph="q12_ph" placeholder="Örn: Haftada 10-15 saat">
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q7_label">7. Bu alandaki deneyim süreniz nedir?</span>
+                        <span>*</span></label>
+                    <select name="07_Deneyim" required>
+                        <option value="" disabled selected data-i18n="select_default">Seçiniz...</option>
+                        <option value="6 Aydan Az" data-i18n="exp_1">6 Aydan Az (Easy)</option>
+                        <option value="6 Ay - 1 Yıl" data-i18n="exp_2">6 Ay - 1 Yıl (Normal)</option>
+                        <option value="1 - 3 Yıl" data-i18n="exp_3">1 - 3 Yıl (Hard)</option>
+                        <option value="3 Yıldan Fazla" data-i18n="exp_4">3 Yıldan Fazla (Erect / Nightmare)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><span data-i18n="q8_label">8. Aktif olarak kullandığınız programlar, diller veya araçlar
+                            nelerdir?</span> <span>*</span></label>
+                    <input type="text" name="08_Araclar" required data-i18n-ph="q8_ph"
+                        placeholder="Örn: Psych Engine, Adobe Animate, FL Studio, Lua...">
+                </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q13_label">13. Genellikle günün hangi saatlerinde aktif oluyorsunuz?</span> <span>*</span></label>
-                <input type="text" name="13_Aktif_Saatler" required data-i18n-ph="q13_ph" placeholder="Örn: Hafta içi 18:00 - 23:00">
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q9_label">9. Portfolyo, GitHub, GameBanana veya önceki çalışmalarınızın
+                            linki</span> <span>*</span></label>
+                    <input type="url" name="09_Portfolyo" required placeholder="https://...">
+                </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q14_label">14. Sesli toplantılara (Discord vb.) katılabilir misiniz ve mikrofonunuz var mı?</span> <span>*</span></label>
-                <select name="14_Mikrofon_Durumu" required>
-                    <option value="" disabled selected data-i18n="select_default">Seçiniz...</option>
-                    <option value="Evet, mikrofonum var ve katılabilirim" data-i18n="mic_1">Evet, mikrofonum var ve katılabilirim (Beep Boop!)</option>
-                    <option value="Mikrofonum yok ama dinleyici olarak katılabilirim" data-i18n="mic_2">Mikrofonum yok ama dinleyici olarak katılabilirim</option>
-                    <option value="Sadece yazılı iletişim kurabilirim" data-i18n="mic_3">Sadece yazılı iletişim kurabilirim</option>
-                </select>
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q10_label">10. Şimdiye kadar yaptığınız en gurur duyduğunuz projeyi kısaca
+                            anlatın</span> <span>*</span></label>
+                    <textarea name="10_En_Iyi_Proje" rows="3" required></textarea>
+                </div>
+            </section>
 
-            <div class="form-group">
-                <label><span data-i18n="q15_label">15. Teslim tarihlerine (Deadline) uyma konusunda kendinizi nasıl değerlendirirsiniz?</span> <span>*</span></label>
-                <textarea name="15_Deadline" rows="2" required></textarea>
-            </div>
-        </section>
+            <!-- BÖLÜM 3 -->
+            <section class="form-section section-up">
+                <h2><span class="note-tag green">⬆</span> <span data-i18n="sec3_title">3. Çalışma Düzeni ve Takım
+                        Uyumu</span></h2>
 
-        <!-- BÖLÜM 4 -->
-        <section class="form-section section-right">
-            <h2><span class="note-tag red">➡</span> <span data-i18n="sec4_title">4. Vizyon ve Senaryo Soruları</span></h2>
+                <div class="form-group">
+                    <label><span data-i18n="q11_label">11. Daha önce bir stüdyoda veya ekip projesinde yer aldınız
+                            mı?</span> <span>*</span></label>
+                    <textarea name="11_Ekip_Deneyimi" rows="2" required></textarea>
+                </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q16_label">16. Neden özellikle Prism Crew ekibine katılmak istiyorsunuz?</span> <span>*</span></label>
-                <textarea name="16_Neden_Prism" rows="3" required></textarea>
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q12_label">12. Haftada ortalama kaç saat stüdyo projelerine vakit
+                            ayırabilirsiniz?</span> <span>*</span></label>
+                    <input type="text" name="12_Haftalik_Saat" required data-i18n-ph="q12_ph"
+                        placeholder="Örn: Haftada 10-15 saat">
+                </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q17_label">17. Ekip içinde bir arkadaşınızla fikir ayrılığına düşerseniz nasıl çözersiniz?</span> <span>*</span></label>
-                <textarea name="17_Fikir_Ayriligi" rows="2" required></textarea>
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q13_label">13. Genellikle günün hangi saatlerinde aktif oluyorsunuz?</span>
+                        <span>*</span></label>
+                    <input type="text" name="13_Aktif_Saatler" required data-i18n-ph="q13_ph"
+                        placeholder="Örn: Hafta içi 18:00 - 23:00">
+                </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q18_label">18. Yaptığınız bir işe sert bir eleştiri geldiğinde tepkiniz ne olur?</span> <span>*</span></label>
-                <textarea name="18_Elestiri_Tepkisi" rows="2" required></textarea>
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q14_label">14. Sesli toplantılara (Discord vb.) katılabilir misiniz ve
+                            mikrofonunuz var mı?</span> <span>*</span></label>
+                    <select name="14_Mikrofon_Durumu" required>
+                        <option value="" disabled selected data-i18n="select_default">Seçiniz...</option>
+                        <option value="Evet, mikrofonum var ve katılabilirim" data-i18n="mic_1">Evet, mikrofonum var ve
+                            katılabilirim (Beep Boop!)</option>
+                        <option value="Mikrofonum yok ama dinleyici olarak katılabilirim" data-i18n="mic_2">Mikrofonum
+                            yok ama dinleyici olarak katılabilirim</option>
+                        <option value="Sadece yazılı iletişim kurabilirim" data-i18n="mic_3">Sadece yazılı iletişim
+                            kurabilirim</option>
+                    </select>
+                </div>
 
-            <div class="form-group">
-                <label><span data-i18n="q19_label">19. Gelir paylaşımı (Rev-Share) veya gönüllü başlangıç projeleri hakkındaki düşünceniz nedir?</span> <span>*</span></label>
-                <textarea name="19_RevShare" rows="2" required></textarea>
-            </div>
+                <div class="form-group">
+                    <label><span data-i18n="q15_label">15. Teslim tarihlerine (Deadline) uyma konusunda kendinizi nasıl
+                            değerlendirirsiniz?</span> <span>*</span></label>
+                    <textarea name="15_Deadline" rows="2" required></textarea>
+                </div>
+            </section>
 
-            <div class="form-group">
-                <label><span data-i18n="q20_label">20. Eklemek istediğiniz son bir not veya bize sormak istediğiniz bir şey var mı?</span></label>
-                <textarea name="20_Son_Not" rows="2"></textarea>
-            </div>
-        </section>
+            <!-- BÖLÜM 4 -->
+            <section class="form-section section-right">
+                <h2><span class="note-tag red">➡</span> <span data-i18n="sec4_title">4. Vizyon ve Senaryo
+                        Soruları</span></h2>
 
-        <button type="submit" id="submitBtn" class="submit-btn" data-i18n="submit_btn">PRESS ENTER — BAŞVURUYU GÖNDER!</button>
-    </form>
+                <div class="form-group">
+                    <label><span data-i18n="q16_label">16. Neden özellikle Prism Crew ekibine katılmak
+                            istiyorsunuz?</span> <span>*</span></label>
+                    <textarea name="16_Neden_Prism" rows="3" required></textarea>
+                </div>
 
-    <footer data-i18n="footer">
-        Prism Crew © 2026 — Funkin' Powered Studio
-    </footer>
-</div>
+                <div class="form-group">
+                    <label><span data-i18n="q17_label">17. Ekip içinde bir arkadaşınızla fikir ayrılığına düşerseniz
+                            nasıl çözersiniz?</span> <span>*</span></label>
+                    <textarea name="17_Fikir_Ayriligi" rows="2" required></textarea>
+                </div>
 
-<div id="sickOverlay" class="sick-overlay hidden">
-    <div class="sick-popup">
-        <div id="ratingTitle" class="sick-text">SICK!!</div>
-        <p id="ratingMessage" data-i18n="sick_msg">Başvurun ritmi hiç kaçırmadan e-posta kutumuza ulaştı!</p>
-        <button type="button" id="closeSickBtn" class="submit-btn" data-i18n="continue_btn">TAMAM (CONTINUE)</button>
+                <div class="form-group">
+                    <label><span data-i18n="q18_label">18. Yaptığınız bir işe sert bir eleştiri geldiğinde tepkiniz ne
+                            olur?</span> <span>*</span></label>
+                    <textarea name="18_Elestiri_Tepkisi" rows="2" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><span data-i18n="q19_label">19. Gelir paylaşımı (Rev-Share) veya gönüllü başlangıç projeleri
+                            hakkındaki düşünceniz nedir?</span> <span>*</span></label>
+                    <textarea name="19_RevShare" rows="2" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><span data-i18n="q20_label">20. Eklemek istediğiniz son bir not veya bize sormak istediğiniz
+                            bir şey var mı?</span></label>
+                    <textarea name="20_Son_Not" rows="2"></textarea>
+                </div>
+            </section>
+
+            <button type="submit" id="submitBtn" class="submit-btn" data-i18n="submit_btn">PRESS ENTER — BAŞVURUYU
+                GÖNDER!</button>
+        </form>
+
+        <footer data-i18n="footer">
+            Prism Crew © 2026 — Funkin' Powered Studio
+        </footer>
     </div>
-</div>
 
-<script src="script.js"></script>
+    <div id="sickOverlay" class="sick-overlay hidden">
+        <div class="sick-popup">
+            <div id="ratingTitle" class="sick-text">SICK!!</div>
+            <p id="ratingMessage" data-i18n="sick_msg">Başvurun ritmi hiç kaçırmadan e-posta kutumuza ulaştı!</p>
+            <button type="button" id="closeSickBtn" class="submit-btn" data-i18n="continue_btn">TAMAM
+                (CONTINUE)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
