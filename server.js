@@ -1,9 +1,8 @@
 require("dotenv").config();
 const express = require("express");
-const nodemailer = require("nodemailer");
+const { google } = require("googleapis");
 const path = require("path");
 const fs = require("fs");
-
 const { getMusicConfig } = require("./backend/bpmController");
 
 const app = express();
@@ -13,17 +12,48 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_PASS
-    }
+app.get("/api/music-config", (req, res) => {
+    const season = req.query.season || "default";
+    res.json(getMusicConfig(season));
 });
+
+// Port 443 (HTTPS) Üzerinden Çalışan Gmail API Kurulumu
+const oAuth2Client = new google.auth.OAuth2(
+    process.env.GMAIL_CLIENT_ID,
+    process.env.GMAIL_CLIENT_SECRET,
+    "https://google.com"
+);
+oAuth2Client.setCredentials({ refresh_token: process.env.GMAIL_REFRESH_TOKEN });
+const gmail = google.gmail({ version: "v1", auth: oAuth2Client });
+
+// Türkçe karakterleri bozmadan HTTPS üzerinden Gmail API ile mail atan fonksiyon
+async function sendMailViaHttps({ from, to, subject, html }) {
+    const utf8Subject = `=?utf-8?B?${Buffer.from(subject).toString("base64")}?=`;
+    const messageParts = [
+        `From: ${from}`,
+        `To: ${to}`,
+        "Content-Type: text/html; charset=utf-8",
+        "MIME-Version: 1.0",
+        `Subject: ${utf8Subject}`,
+        "",
+        html
+    ];
+    const message = messageParts.join("\n");
+    const encodedMessage = Buffer.from(message)
+        .toString("base64")
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+
+    await gmail.users.messages.send({
+        userId: "me",
+        requestBody: { raw: encodedMessage }
+    });
+}
 
 const REPLY_TEXTS = {
     tr: {
-        subject: "⚡ Prism Crew — Başvurun Alındı!",
+        subject: "⚡ Prism Crew Stüdyo — Başvurun Alındı!",
         badge: "SICK!! BAŞVURUN ALINDI!",
         greeting: "Selam",
         intro: "ekibine <strong style=\"color: #00ffff;\">{{DEPARTMAN}}</strong> pozisyonu için gönderdiğin başvuru ritmi hiç kaçırmadan sistemimize ulaştı!",
@@ -36,13 +66,13 @@ const REPLY_TEXTS = {
         step3: "<strong>3. İpucu:</strong> Discord arkadaşlık isteklerinin açık olduğundan emin ol!",
         signoff: "Sahneye çıkmaya hazır kal!",
         team: "— Prism Crew Yönetim Ekibi",
-        footer: "Bu e-posta Prism Crew tarafından otomatik olarak gönderilmiştir. Lütfen bu mesaja yanıt vermeyiniz."
+        footer: "Bu e-posta Prism Crew Stüdyo tarafından otomatik olarak gönderilmiştir. Lütfen bu mesaja yanıt vermeyiniz."
     },
     en: {
-        subject: "⚡ Prism Crew — Application Received!",
+        subject: "⚡ Prism Crew Studio — Application Received!",
         badge: "SICK!! APPLICATION RECEIVED!",
         greeting: "Hey",
-        intro: "your application to <strong>Prism Crew</strong> for the <strong style=\"color: #00ffff;\">{{DEPARTMAN}}</strong> role hit our inbox without missing a beat!",
+        intro: "your application to <strong>Prism Crew Studio</strong> for the <strong style=\"color: #00ffff;\">{{DEPARTMAN}}</strong> role hit our inbox without missing a beat!",
         summaryTitle: "📋 APPLICATION SUMMARY",
         lblDept: "🎯 Department:",
         lblDate: "🕒 Submitted At:",
@@ -52,13 +82,13 @@ const REPLY_TEXTS = {
         step3: "<strong>3. Tip:</strong> Make sure your Discord friend requests are open!",
         signoff: "Stay ready to hit the stage!",
         team: "— Prism Crew Management Team",
-        footer: "This email was sent automatically by Prism Crew. Please do not reply to this message."
+        footer: "This email was sent automatically by Prism Crew Studio. Please do not reply to this message."
     },
     es: {
-        subject: "⚡ Prism Crew — ¡Postulación Recibida!",
+        subject: "⚡ Prism Crew Studio — ¡Postulación Recibida!",
         badge: "SICK!! ¡POSTULACIÓN RECIBIDA!",
         greeting: "Hola",
-        intro: "tu postulación para <strong>Prism Crew</strong> en el puesto de <strong style=\"color: #00ffff;\">{{DEPARTMAN}}</strong> llegó a nuestra bandeja sin perder el ritmo!",
+        intro: "tu postulación para <strong>Prism Crew Studio</strong> en el puesto de <strong style=\"color: #00ffff;\">{{DEPARTMAN}}</strong> llegó a nuestra bandeja sin perder el ritmo!",
         summaryTitle: "📋 RESUMEN DE TU POSTULACIÓN",
         lblDept: "🎯 Departamento:",
         lblDate: "🕒 Fecha de Envío:",
@@ -68,7 +98,7 @@ const REPLY_TEXTS = {
         step3: "<strong>3. Consejo:</strong> ¡Asegúrate de tener abiertas las solicitudes de amistad en Discord!",
         signoff: "¡Prepárate para subir al escenario!",
         team: "— Equipo Directivo de Prism Crew",
-        footer: "Este correo fue enviado automáticamente por Prism Crew. Por favor, no respondas a este mensaje."
+        footer: "Este correo fue enviado automáticamente por Prism Crew Studio. Por favor, no respondas a este mensaje."
     }
 };
 
@@ -82,7 +112,6 @@ app.post("/api/basvuru", async (req, res) => {
         const departman = data["06_Departman"] || "Belirtilmedi";
         const tarih = new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
 
-        // 1. Sana (Yöneticiye) gidecek tablo
         let tableRows = "";
         for (const [key, value] of Object.entries(data)) {
             if (key === "selected_language") continue;
@@ -104,14 +133,13 @@ app.post("/api/basvuru", async (req, res) => {
             .replace(/{{TARIH}}/g, tarih)
             .replace("{{TABLE_ROWS}}", tableRows);
 
-        await transporter.sendMail({
+        await sendMailViaHttps({
             from: `"Prism Crew Başvuru Sistemi" <${process.env.GMAIL_USER}>`,
             to: process.env.RECEIVER_EMAIL || process.env.GMAIL_USER,
             subject: `🎤 [${lang.toUpperCase()}] Yeni Başvuru: ${adSoyad} (${departman})`,
             html: adminHtml
         });
 
-        // 2. Başvurana gidecek kendi dilindeki onay maili
         if (applicantEmail) {
             const t = REPLY_TEXTS[lang] || REPLY_TEXTS.tr;
             const introText = t.intro.replace(/{{DEPARTMAN}}/g, departman);
@@ -122,7 +150,7 @@ app.post("/api/basvuru", async (req, res) => {
                 .replace("SICK!! BAŞVURUN ALINDI!", t.badge)
                 .replace("Selam", t.greeting)
                 .replace(/{{AD_SOYAD}}/g, adSoyad)
-                .replace("<strong>Prism Crew</strong> ekibine <strong style=\"color: #00ffff;\">{{DEPARTMAN}}</strong> pozisyonu için gönderdiğin başvuru ritmi hiç kaçırmadan sistemimize ulaştı!", introText)
+                .replace("<strong>Prism Crew Stüdyo</strong> ekibine <strong style=\"color: #00ffff;\">{{DEPARTMAN}}</strong> pozisyonu için gönderdiğin başvuru ritmi hiç kaçırmadan sistemimize ulaştı!", introText)
                 .replace("📋 BAŞVURU KAYIT ÖZETİN", t.summaryTitle)
                 .replace("🎯 Departman:", t.lblDept)
                 .replace("🕒 Gönderim Zamanı:", t.lblDate)
@@ -135,10 +163,10 @@ app.post("/api/basvuru", async (req, res) => {
                 .replace("<strong>3. İpucu:</strong> Discord arkadaşlık isteklerinin açık olduğundan emin ol!", t.step3)
                 .replace("Sahneye çıkmaya hazır kal!", t.signoff)
                 .replace("— Prism Crew Yönetim Ekibi", t.team)
-                .replace("Bu e-posta Prism Crew tarafından otomatik olarak gönderilmiştir. Lütfen bu mesaja yanıt vermeyiniz.", t.footer);
+                .replace("Bu e-posta Prism Crew Stüdyo tarafından otomatik olarak gönderilmiştir. Lütfen bu mesaja yanıt vermeyiniz.", t.footer);
 
-            await transporter.sendMail({
-                from: `"Prism Crew" <${process.env.GMAIL_USER}>`,
+            await sendMailViaHttps({
+                from: `"Prism Crew Studio" <${process.env.GMAIL_USER}>`,
                 to: applicantEmail,
                 subject: `${t.subject} (${departman})`,
                 html: replyHtml
@@ -147,17 +175,11 @@ app.post("/api/basvuru", async (req, res) => {
 
         res.json({ success: true });
     } catch (error) {
-        console.error("Mail gönderme hatası:", error);
+        console.error("Gmail API gönderme hatası:", error);
         res.status(500).json({ success: false, message: "Server error while sending email." });
     }
 });
 
-app.get("/api/music-config", (req, res) => {
-    const season = req.query.season || "default";
-    const config = getMusicConfig(season);
-    res.json(config);
-});
-
 app.listen(PORT, () => {
-    console.log(`🚀 Prism Crew Form Sunucusu aktif: http://localhost:${PORT}`);
+    console.log(`🚀 Prism Crew Form Sunucusu aktif (Port 443 Gmail API): http://localhost:${PORT}`);
 });
